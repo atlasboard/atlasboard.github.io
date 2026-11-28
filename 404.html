@@ -298,6 +298,10 @@ body:not(.on-page){background:linear-gradient(180deg,rgba(7,9,11,.55) 0%,rgba(7,
 
 @media (max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:640px){.wrap{padding:0 14px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tile svg{height:48px}.tile b{font-size:10px}.how{grid-template-columns:1fr}}
+
+.sup-m{position:relative;height:34px;border:1.5px solid rgba(119,187,144,.55);border-radius:8px;overflow:hidden;background:#0d0f11;margin:18px 0 8px}.sup-m i{position:absolute;right:0;top:0;bottom:0;background:repeating-linear-gradient(45deg,#77bb90 0 6px,#5a9a72 6px 12px)}.sup-m span{position:absolute;left:14px;top:7px;font:700 13px "JetBrains Mono";color:#e8eaeb}
+.sup-k{display:flex;justify-content:space-between;font:600 12px "JetBrains Mono";color:var(--mute)}.sup-k b{color:#77bb90}
+.sup-log{margin:0;padding:16px 18px;background:#07090b;border:1.5px solid var(--line);border-radius:10px;font:500 13px/1.9 "JetBrains Mono";color:#c9d1cc;overflow-x:auto;white-space:pre}.sup-log a{color:#77bb90}.sup-log .c{color:#5f6b64}
 </style>
 <script>(function(){try{var p=location.pathname.replace(/\/+$/,"");if((p===""||p==="/index.html")&&!/^#\/./.test(location.hash)){document.documentElement.classList.add("intro-on")}}catch(e){}})()</script>
 </head>
@@ -1152,7 +1156,7 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") mega(null); });
 // hero: a real fingerprint, right on the first screen
 // ---------- token CA: fill ATLAS_CA when the token is live on Pons ----------
 const ATLAS_CA = "0x95dd0f4943ab2c9304004f87efcfab325c360da3", PONS = "https://ponsfamily.com/launchpad/";
-$("ca").innerHTML = ATLAS_CA ? `<b>CA</b><code>${ATLAS_CA}</code><button type="button" id="cacp">Copy</button><a href="${PONS + ATLAS_CA}" target="_blank" rel="noopener">Pons ↗</a><a href="${CHAIN.explorer}/token/${ATLAS_CA}" target="_blank" rel="noopener">Explorer ↗</a>`
+$("ca").innerHTML = ATLAS_CA ? `<b>CA</b><code>${ATLAS_CA}</code><button type="button" id="cacp">Copy</button><a href="${PONS + ATLAS_CA}" target="_blank" rel="noopener">Pons ↗</a><a href="${CHAIN.explorer}/token/${ATLAS_CA}" target="_blank" rel="noopener">Explorer ↗</a><a href="/supply">Supply ↗</a>`
   : `<b>CA</b><code>coming soon</code><a href="${PONS}" target="_blank" rel="noopener">on Pons ↗</a><a href="https://x.com/atlasboard_" target="_blank" rel="noopener">follow @atlasboard_</a>`;
 if ($("cacp")) $("cacp").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(ATLAS_CA); $("cacp").textContent = "Copied ✓"; };
 // ---------- live lines on the tiles: read from the chain, refreshed every 30 s; a line that fails stays empty ----------
@@ -1211,6 +1215,10 @@ const INFO = {
     <div class="sec"><b class="h">WALLET SAFETY</b><ul><li>Anything that sends money or writes to the chain is simulated first with <code>eth_call</code> and <code>eth_estimateGas</code>.</li><li>Only then does your wallet show the transaction. You read it and you sign it, or not.</li><li>ATLAS never holds funds and never asks for unlimited approvals.</li></ul></div>
     <div class="sec"><b class="h">THREAT MODEL</b><p><b>We protect against:</b> a server leak (there is no server), someone reading your memories in browser storage without your password, a tool sending money you did not see.</p><p><b>We do not protect against:</b> malware on your own device, a weak or lost password (a lost password means the vault cannot be opened, by anyone), a wallet that hides what you sign, and sites you paste a Checkout Button into.</p></div>
     <div class="sec"><b class="h">CHECK IT YOURSELF</b><p>The whole site is one file, open source under MIT: <a href="https://github.com/atlasboard/atlasboard.github.io" target="_blank" rel="noopener">github.com/atlasboard</a>. Live health is on the <a href="/status">status page</a>.</p></div></div>`,
+  supply: () => `<div class="info"><div class="pg-k">SUPPLY</div><h2>Fees retire ATLAS.<br>Every day, on chain.</h2><p class="lead">Each day at 08:00 UTC, a quarter of the creator fees ATLAS earned buys ATLAS on Pons, and the team wallet retires it to the dead address. The counter below is computed from those transfers, nothing typed by hand.</p>
+    <div class="sec"><b class="h">SUPPLY COUNTER</b><div class="sup-m" id="supm"><i id="supi" style="width:0"></i><span id="sups">reading Robinhood Chain…</span></div><div class="sup-k"><span>in circulation</span><span>retired <b id="supr">…</b></span></div></div>
+    <div class="sec"><b class="h">RETIREMENT LOG</b><pre class="sup-log" id="supl">loading…</pre><p class="dm-n" id="supt"></p></div>
+    <div class="sec"><b class="h">THE RULE</b><ul><li>25% of each day's creator fees, bought on Pons the same day.</li><li>Sent to 0x…dEaD, an address with no key. Retired tokens can never move again.</li><li>Team wallet: <a href="${CHAIN.explorer}/address/0x5834e044c11aaecca82ebbdfe9e64a45d526ce20" target="_blank" rel="noopener">0x5834…ce20</a>, the wallet that launched ATLAS. A day with no fees retires nothing.</li></ul></div></div>`,
   status: () => `<div class="info"><div class="pg-k">STATUS</div><h2>Live health.</h2><p class="lead">Checked from your browser right now, every 10 seconds. If something here is down, the tools that use it will say so.</p><div class="sec" id="stl"><p class="dm-n">checking…</p></div><p class="dm-n" id="stt"></p></div>`,
   developers: () => `<div class="info"><div class="pg-k">DEVELOPERS</div><h2>One file.<br>Nothing to install.</h2><p class="lead">ATLAS is a single static page, MIT licensed. Fork it, run it, or take one tool out of it.</p>
     <div class="sec"><b class="h">RUN IT YOURSELF</b><div class="codeb">git clone https://github.com/atlasboard/atlasboard.github.io
@@ -1234,6 +1242,25 @@ curl -s https://rpc.mainnet.chain.robinhood.com -H 'content-type: application/js
     <div><b>27 Nov 2026 · Trust, Status, Developers and Roadmap pages</b><p>What ATLAS can and cannot see, live health checks, and how to run or verify everything yourself.</p></div>
     <div><b>27 Nov 2026 · atlasboard.dev</b><p>The atlas goes online, one page per tool.</p></div></div></div>`,
 };
+
+// ---------- Supply: ATLAS retired to the dead address, read from the chain ----------
+async function supplyLoad() {
+  const T = ATLAS_CA, DEAD = "0x000000000000000000000000000000000000dead", TEAM = "0x5834e044c11aaecca82ebbdfe9e64a45d526ce20", FROM = 124746533, TR = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+  const pad = (a) => "0x" + a.slice(2).padStart(64, "0"), hx = (n) => "0x" + n.toString(16), M = (v) => (Number(v / 10n ** 15n) / 1e9).toFixed(2) + "M";
+  try {
+    const out = await crpc("eth_getLogs", [{ address: T, topics: [TR, null, pad(DEAD)], fromBlock: hx(FROM), toBlock: "latest" }]);
+    const sup = BigInt(await crpc("eth_call", [{ to: T, data: "0x18160ddd" }, "latest"]));
+    const ins = (await Promise.all([...new Set(out.map((l) => l.topics[1]))].map((f) => crpc("eth_getLogs", [{ address: T, topics: [TR, null, f], fromBlock: hx(FROM), toBlock: "latest" }])))).flat();
+    const rows = await Promise.all(out.map(async (l) => { const b = Number(l.blockNumber), buy = ins.filter((x) => x.topics[2] === l.topics[1] && Number(x.blockNumber) <= b).pop();
+      let eth = 0n; if (buy) eth = BigInt((await crpc("eth_getTransactionByHash", [buy.transactionHash])).value || "0x0");
+      const t = Number((await crpc("eth_getBlockByNumber", [l.blockNumber, false])).timestamp); return { t, from: "0x" + l.topics[1].slice(26), amt: BigInt(l.data), tx: l.transactionHash, buy, eth }; }));
+    rows.sort((a, b) => a.t - b.t); const ret = rows.reduce((s, r) => s + r.amt, 0n), pct = Number(ret * 10000n / sup) / 100;
+    if (!$("supl")) return;
+    $("supi").style.width = Math.max(pct, 0.6) + "%"; $("sups").textContent = M(sup - ret) + " ATLAS in circulation"; $("supr").textContent = M(ret) + " · " + pct.toFixed(2) + "%";
+    $("supl").innerHTML = rows.map((r, k) => `<span class="c">#${String(k + 1).padStart(2, "0")}</span>  ${new Date(r.t * 1000).toISOString().slice(0, 16).replace("T", " ")} UTC  retired <b>${M(r.amt)}</b>${r.eth > 0n ? `  paid ${(Number(r.eth) / 1e18).toFixed(4)} ETH (<a href="${CHAIN.explorer}/tx/${r.buy.transactionHash}" target="_blank" rel="noopener">buy</a>)` : ""}  <a href="${CHAIN.explorer}/tx/${r.tx}" target="_blank" rel="noopener">proof ↗</a>${r.from === TEAM ? "  <span class=\"c\">team</span>" : ""}`).join("\n") || "nothing retired yet";
+    $("supt").textContent = "computed from Robinhood Chain at " + new Date().toUTCString().slice(17, 25) + " UTC";
+  } catch (e) { if ($("supl")) $("supl").textContent = "could not read Robinhood Chain right now: " + e.message; }
+}
 async function statusLoop() { if (!H().startsWith("/status")) return; const checks = [["Robinhood Chain RPC", async () => { const b = parseInt(await crpc("eth_blockNumber", []), 16); return "block " + b.toLocaleString("en-US"); }], ["KyberSwap router", async () => { const j = await (await fetch(`${KYBER}/routes?tokenIn=${USDG_ADDR}&tokenOut=0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec&amountIn=1000000`)).json(); if (!j.data) throw 0; return "quotes answering"; }], ["Sourcify", async () => { const r = await fetch(`https://sourcify.dev/server/v2/contract/${CHAIN.id}/0xc2623e62d5fae1eeebc2990a9d51f9e69a8a9092`); if (!r.ok) throw 0; return "lookups answering"; }], ["Browser crypto (SHA-256, AES-GCM)", async () => { await crypto.subtle.digest("SHA-256", new Uint8Array(1)); return "available"; }]];
   const out = []; for (const [n, f] of checks) { const t0 = performance.now(); try { const m = await f(); out.push(`<div class="st-row"><i class="st-d up"></i><b>${n}</b><span>${m} · ${Math.round(performance.now() - t0)} ms</span></div>`); } catch { out.push(`<div class="st-row"><i class="st-d down"></i><b>${n}</b><span>not answering</span></div>`); } }
   if (!$("stl")) return; $("stl").innerHTML = out.join(""); $("stt").textContent = "last checked " + new Date().toISOString().slice(11, 19) + " UTC"; setTimeout(statusLoop, 10000); }
@@ -1293,7 +1320,7 @@ function pageHtml(i) {
 }
 function route() {
   const s0 = decodeURIComponent((H().match(/^#\/([^?]+)/) || [])[1] || ""), ptab = PTABS.some((t) => t[0] === s0) ? s0 : null, s = ptab ? "protocol" : s0, i = SL.indexOf(s);
-  if (INFO[s]) { $("page").innerHTML = `<div class="pg-top"><a href="/" class="back">← Back to the atlas</a><span>ATLAS · ${s.toUpperCase()}</span></div>` + INFO[s](); document.body.classList.add("on-page"); document.title = s[0].toUpperCase() + s.slice(1) + " · ATLAS"; scrollTo(0, 0); if (s === "status") statusLoop(); return; }
+  if (INFO[s]) { $("page").innerHTML = `<div class="pg-top"><a href="/" class="back">← Back to the atlas</a><span>ATLAS · ${s.toUpperCase()}</span></div>` + INFO[s](); document.body.classList.add("on-page"); document.title = s[0].toUpperCase() + s.slice(1) + " · ATLAS"; scrollTo(0, 0); if (s === "status") statusLoop(); if (s === "supply") supplyLoad(); return; }
   if (i >= 0) { $("page").innerHTML = pageHtml(i); document.body.classList.add("on-page"); document.title = B[i][1] + " · ATLAS"; scrollTo(0, 0); if (DEMO[B[i][0]]) { try { DEMO[B[i][0]]($("demo"), ptab); } catch (e) { $("demo").innerHTML = `<p class="dm-e">${e.message}</p>`; } }
     const svg = $("page").querySelector(".pgsvg"); svg.querySelectorAll("path,rect,circle").forEach((el, k) => { let L = 200; try { L = Math.ceil(el.getTotalLength()) + 2; } catch {} el.style.setProperty("--len", L); el.style.setProperty("--d", `${-k * 0.2}s`); }); }
   else { document.body.classList.remove("on-page"); document.title = "ATLAS · Things to build on Robinhood Chain"; if (window.wiresReady) setTimeout(wire, 50); }
