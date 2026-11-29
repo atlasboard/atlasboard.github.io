@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canopy · ATLAS</title>
+<meta property="og:title" content="Canopy · ATLAS"><meta property="og:description" content="Every live Pons token on Robinhood Chain as a tree. Click one to see its roots."><meta name="theme-color" content="#0a110d">
+<meta name="description" content="Every live Pons token on Robinhood Chain as a tree. Click one to see its roots: dev wallet, launch-block buyers, linked wallets and holder concentration.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a110d;--card:#101912;--card2:#152018;--ink:#f3efe4;--mute:#a3ab9f;--dim:#6f786c;--line:#1f2a22;--bd:#2b382e;--hi:#a9c98f;--amber:#e0b25c;--rust:#d9785f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+a{color:inherit}
+header{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;gap:18px;padding:16px 22px;background:linear-gradient(180deg,rgba(10,17,13,.92),rgba(10,17,13,0));pointer-events:none}
+header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font:700 13px "JetBrains Mono";letter-spacing:.16em;text-decoration:none}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--ink);position:relative}.brand i:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--hi)}
+.brand span{color:var(--hi);font-weight:500}
+.stamp{display:inline-flex;align-items:center;gap:8px;font:500 11px "JetBrains Mono";color:var(--mute);background:rgba(21,32,24,.8);border:1px solid var(--bd);padding:6px 12px;border-radius:30px}
+.stamp:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hi);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.stats{display:flex;gap:16px;font:500 11px "JetBrains Mono";color:var(--dim)}.stats b{color:var(--ink);font-weight:500}
+.find{margin-left:auto;display:flex;gap:6px}
+.find input{width:300px;max-width:42vw;background:rgba(16,25,18,.9);border:1px solid var(--bd);color:var(--ink);font:500 12px "JetBrains Mono";padding:9px 12px;border-radius:8px;outline:none}
+.find input:focus{border-color:var(--hi)}
+.find button,.btn{background:var(--ink);color:var(--bg);border:0;font:700 11px "JetBrains Mono";letter-spacing:.08em;padding:0 14px;border-radius:8px;cursor:pointer}
+#sky{position:fixed;inset:0;display:block;cursor:default}
+.intro{position:fixed;left:26px;top:86px;z-index:3;max-width:520px;pointer-events:none}
+.intro h1{font:400 clamp(34px,4.4vw,58px)/1.02 Newsreader;letter-spacing:-.02em}.intro h1 em{color:var(--hi)}
+.intro p{margin-top:12px;color:var(--mute);font-size:15px;line-height:1.55;max-width:430px}
+.legend{position:fixed;left:22px;bottom:18px;z-index:3;display:flex;flex-wrap:wrap;gap:8px 18px;font:500 11px "JetBrains Mono";color:var(--mute);max-width:60vw}
+.legend span{display:flex;align-items:center;gap:7px}.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.ticker{position:fixed;right:22px;bottom:16px;z-index:3;width:330px;font:500 11.5px "JetBrains Mono";color:var(--mute);display:flex;flex-direction:column-reverse;gap:4px;pointer-events:none}
+.ticker div{display:flex;justify-content:space-between;gap:10px;padding:5px 10px;border-radius:6px;background:rgba(12,20,15,.96);border:1px solid var(--bd);animation:tin .4s ease}
+.ticker .buy b{color:var(--hi)}.ticker .sell b{color:var(--amber)}.ticker .new b{color:var(--ink)}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+#tip{position:fixed;z-index:6;pointer-events:none;background:rgba(16,25,18,.96);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font:500 12px "JetBrains Mono";color:var(--mute);min-width:190px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#tip b{display:block;font:600 15px Inter;color:var(--ink);margin-bottom:5px}#tip .r{display:flex;justify-content:space-between;gap:14px}#tip .r em{font-style:normal;color:var(--ink)}
+#tip .bar{height:4px;border-radius:2px;background:var(--line);margin-top:7px;overflow:hidden}#tip .bar i{display:block;height:100%;background:var(--hi)}
+#tip small{display:block;margin-top:7px;color:var(--dim)}
+/* roots drawer */
+#roots{position:fixed;top:0;right:0;bottom:0;width:min(500px,100vw);z-index:8;background:#0c140f;border-left:1px solid var(--bd);transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow-y:auto;box-shadow:-30px 0 60px rgba(0,0,0,.45)}
+#roots.on{transform:none}
+.rh{position:sticky;top:0;background:linear-gradient(180deg,#0c140f 80%,rgba(12,20,15,0));padding:20px 22px 12px;z-index:2}
+.rh .x{position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.rh .k{font:500 11px "JetBrains Mono";letter-spacing:.22em;color:var(--hi)}
+.rh h2{font:400 38px/1.05 Newsreader;margin-top:6px;padding-right:40px;word-break:break-word}.rh h2 small{font:500 13px "JetBrains Mono";color:var(--mute);margin-left:8px}
+.rh .meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font:500 12px "JetBrains Mono";color:var(--mute)}.rh .meta b{color:var(--ink);font-weight:500}
+.rb{padding:0 22px 40px}
+#rsvg{display:block;width:100%;height:auto;margin-top:6px}
+.prog{font:500 12px "JetBrains Mono";color:var(--mute);margin:10px 0}.prog .pb{height:3px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.prog .pb i{display:block;height:100%;width:0;background:var(--hi);transition:width .3s}
+.sig{display:grid;gap:8px;margin-top:14px}
+.s{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px}
+.s i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}
+.s.g i{background:var(--hi)}.s.a i{background:var(--amber)}.s.r i{background:var(--rust)}.s.n i{background:var(--dim)}
+.s b{display:block;font:600 14px Inter}.s p{font-size:13px;color:var(--mute);margin-top:2px;line-height:1.45}
+h3{font:500 11px "JetBrains Mono";letter-spacing:.22em;color:var(--dim);margin:24px 0 10px}
+table{width:100%;border-collapse:collapse;font:500 12px "JetBrains Mono"}td{padding:7px 4px;border-top:1px solid var(--line);color:var(--mute)}td:last-child{text-align:right;color:var(--ink)}
+td a{text-decoration:none;border-bottom:1px dotted var(--dim)}
+.tag{font-size:10px;padding:2px 6px;border-radius:4px;margin-left:6px;border:1px solid}
+.tag.dev{color:var(--amber);border-color:rgba(224,178,92,.5)}.tag.lb{color:var(--rust);border-color:rgba(217,120,95,.5)}.tag.lk{color:var(--amber);border-color:rgba(224,178,92,.3);border-style:dashed}
+.note{font-size:12px;color:var(--dim);line-height:1.55;margin-top:16px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.links a{font:600 11px "JetBrains Mono";border:1px solid var(--bd);border-radius:8px;padding:8px 12px;text-decoration:none;color:var(--ink)}.links a:hover{border-color:var(--hi)}
+@media (max-width:760px){
+  .stats,.legend,.stamp,.brand span{display:none}header{gap:10px;padding:12px 14px}.find input{width:140px}.ticker div:nth-child(n+4){display:none}.intro{top:74px;left:16px;right:16px}.intro p{font-size:13px}
+  .ticker{left:16px;right:16px;width:auto}
+  #roots{top:auto;height:86vh;width:100vw;border-left:0;border-top:1px solid var(--bd);border-radius:18px 18px 0 0;transform:translateY(102%)}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><i></i>ATLAS <span>/ CANOPY</span></a>
+  <span class="stamp" id="blk">connecting…</span>
+  <div class="stats"><span>trees <b id="nT">–</b></span><span>list <b id="nL">–</b></span><span>trades seen <b id="nX">0</b></span><span>ETH <b id="nE">–</b></span></div>
+  <form class="find" id="find"><input id="q" placeholder="token address or ticker" autocomplete="off" spellcheck="false"><button>ROOTS</button></form>
+</header>
+<canvas id="sky"></canvas>
+<div class="intro"><h1>The whole launchpad,<br><em>as a forest.</em></h1><p>Every Pons token that traded in the last 24 hours grows here. Taller trees are bigger market caps. Light climbs a trunk on every buy, a leaf falls on every sell. Click any tree to dig up its roots.</p></div>
+<div class="legend">
+  <span><i style="background:var(--hi)"></i>buy, live</span><span><i style="background:var(--amber)"></i>sell, live</span>
+  <span><i style="background:var(--ink)"></i>blossoms: over 60% to graduation</span><span><i style="background:#fff;box-shadow:0 0 8px var(--hi)"></i>sprout: launched just now</span>
+</div>
+<div class="ticker" id="tick"></div>
+<div id="tip"></div>
+<aside id="roots" aria-label="Roots">
+  <div class="rh"><button class="x" id="rx" aria-label="Close">×</button><div class="k">ROOTS</div><h2 id="rn">–</h2><div class="meta" id="rm"></div></div>
+  <div class="rb">
+    <div class="prog" id="rp"><span id="rpt">Digging…</span><div class="pb"><i id="rpb"></i></div></div>
+    <svg id="rsvg" viewBox="0 0 460 330"></svg>
+    <div class="sig" id="rs"></div>
+    <h3>TOP HOLDERS</h3><table id="rt"></table>
+    <div class="links" id="rl"></div>
+    <p class="note" id="rnote"></p>
+  </div>
+</aside>
+<script>
+"use strict";
+const RPC="https://rpc.mainnet.chain.robinhood.com", EXP="https://robinhoodchain.blockscout.com";
+const T_BUY="0xec36bf571f136799e8dc0b0b8bea4b04d8bd3d43de838aab0d5fc21d4cbfc455", T_SELL="0x8113d738abdcb6b38357e9d53a54a7157861a09031b453651f0fe7fe151f59df";
+const T_LAUNCH="0xdcacba5e347ae7abd91cb519eb877af8fa7774e347b85dd3ddcd24a2ba8cdf37", T_XFER="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+const LAUNCHPAD="0xe33e9e479df8802cb0866d5d05258bec4cf62948", MC3="0xca11bde05977b3631167028862be2a173976ca11", POOL="0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca";
+const USDG="0x5fc5360d0400a0fd4f2af552add042d716f1d168", DEAD=new Set(["0x000000000000000000000000000000000000dead","0x0000000000000000000000000000000000000000"]);
+const BLOCK_S=0.1103, CHUNK=29000;
+const $=id=>document.getElementById(id);
+const short=a=>a.slice(0,6)+"…"+a.slice(-4);
+const usd=v=>v>=1e6?"$"+(v/1e6).toFixed(2)+"M":v>=1e3?"$"+(v/1e3).toFixed(1)+"K":"$"+Math.round(v);
+const fmt=v=>v===0?"0":v>=1e9?(v/1e9).toFixed(2)+"B":v>=1e6?(v/1e6).toFixed(2)+"M":v>=1e3?(v/1e3).toFixed(1)+"K":v.toFixed(v<1?4:0);
+
+/* ---------- RPC with gentle backoff ---------- */
+let rid=0;
+async function rpc(method,params,tries=7){
+  for(let k=0;;k++){
+    try{
+      const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:++rid,method,params})});
+      if(r.status===429) throw new Error("429");
+      const j=await r.json(); if(j.error) throw new Error(j.error.message||"rpc"); return j.result;
+    }catch(e){ if(k>=tries) throw e; await new Promise(z=>setTimeout(z,700*(k+1)+Math.random()*300)); }
+  }
+}
+const hex=n=>"0x"+n.toString(16);
+const pad=s=>s.replace(/^0x/,"").padStart(64,"0");
+const word=(d,i)=>d.slice(2+i*64,2+(i+1)*64);
+const big=(d,i)=>BigInt("0x"+(word(d,i)||"0"));
+/* multicall3 aggregate3((address,bool,bytes)[]) where every bytes is a short calldata */
+async function multicall(calls){
+  const n=calls.length; let head=pad(hex(32))+pad(hex(n)); let offs="",body=""; let cur=n*32;
+  const parts=calls.map(([to,data])=>{const d=data.replace(/^0x/,""),len=d.length/2,dp=d.padEnd(Math.ceil(len/32)*64,"0");return pad(to)+pad("1")+pad(hex(96))+pad(hex(len))+dp});
+  for(const p of parts){offs+=pad(hex(cur));cur+=p.length/2;body+=p}
+  const res=await rpc("eth_call",[{to:MC3,data:"0x82ad56cb"+head+offs+body},"latest"]);
+  const d=res.slice(2), base=64*2; const cnt=parseInt(d.slice(64,128),16); const out=[];
+  for(let i=0;i<cnt;i++){const o=parseInt(d.slice(128+i*64,192+i*64),16)*2+128;const ok=parseInt(d.slice(o,o+64),16)===1;const bo=parseInt(d.slice(o+64,o+128),16)*2+o;const bl=parseInt(d.slice(bo,bo+64),16);out.push(ok?"0x"+d.slice(bo+64,bo+64+bl*2):null)}
+  return out;
+}
+const SEL={quoteReserve:"0x9da771f4",tokenReserve:"0xcbcb3171",realQuoteReserve:"0x4f1f58fd",graduationThreshold:"0x8b0bc501",graduated:"0xe7c2b772",symbol:"0x95d89b41",name:"0x06fdde03",totalSupply:"0x18160ddd",balanceOf:"0x70a08231",token:"0xfc0c546a",pairToken:"0x3de35b79"};
+const str=h=>{try{if(!h||h.length<130)return "?";const len=parseInt(h.slice(66,130),16);const b=h.slice(130,130+len*2);return decodeURIComponent(b.replace(/(..)/g,"%$1")).replace(/[^\x20-\x7e]/g,"").slice(0,14)||"?"}catch{return "?"}};
+
+/* ---------- state ---------- */
+let ETH=0, head=0, headTs=0, trees=[], byCurve=new Map(), byToken=new Map(), seen=0;
+const cv=$("sky"), ctx=cv.getContext("2d"); let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+"px";cv.style.height=H+"px";layout()}
+addEventListener("resize",resize);
+
+/* ---------- seeded tree art ---------- */
+function rng(seed){let s=parseInt(seed.slice(2,10),16)^parseInt(seed.slice(-8),16)||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return((s>>>0)%100000)/100000}}
+const ROWS=[{y:.62,s:.42,a:.38},{y:.69,s:.54,a:.52},{y:.77,s:.67,a:.68},{y:.86,s:.82,a:.84},{y:.96,s:1,a:1}];
+function heightFor(t){const r=t.rank??1;return 16+Math.pow(1-r,2.3)*H*.62}
+function paintTree(t){
+  const r=rng(t.c), hgt=Math.min(heightFor(t)*ROWS[t.row].s,(ROWS[t.row].y-.44)*H), w=Math.ceil(hgt*1.25), h=Math.ceil(hgt*1.12);
+  const c=document.createElement("canvas"); c.width=w*DPR; c.height=h*DPR; const g=c.getContext("2d"); g.scale(DPR,DPR);
+  const a=ROWS[t.row].a, trunk=`rgba(${Math.round(205*a+20)},${Math.round(200*a+22)},${Math.round(185*a+18)},${.55+.4*a})`;
+  const leafCol=t.p>.6?[243,239,228]:[169,201,143]; const leaves=[];
+  const depth=4+Math.min(3,Math.floor(Math.log10(Math.max(t.mc,300))-2.3));
+  const spread=.24+r()*.22, lean=(r()-.5)*.16;
+  function br(x,y,len,ang,d,wd){
+    const x2=x+Math.sin(ang)*len, y2=y-Math.cos(ang)*len;
+    g.strokeStyle=trunk; g.lineWidth=wd; g.lineCap="round"; g.beginPath(); g.moveTo(x,y);
+    g.quadraticCurveTo(x+Math.sin(ang+.25)*len*.5,y-Math.cos(ang+.25)*len*.5,x2,y2); g.stroke();
+    if(d<=0){leaves.push([x2,y2]);return}
+    const k=r()<.3?3:2;
+    for(let i=0;i<k;i++){const da=(i-(k-1)/2)*spread*2+(r()-.5)*.25;br(x2,y2,len*(.66+r()*.12),ang+da,d-1,Math.max(.6,wd*.68))}
+    if(d<depth-1&&r()<.35)leaves.push([x2,y2]);
+  }
+  br(w/2,h-2,hgt*.3,lean,depth,Math.max(1,hgt/52));
+  const act=Math.min(1,(t.tr||1)/250);
+  for(const [x,y] of leaves){const n=1+Math.round(act*3);for(let i=0;i<n;i++){
+    const lx=x+(r()-.5)*hgt*.09, ly=y+(r()-.5)*hgt*.07, s=1.2+r()*hgt*.015;
+    g.fillStyle=`rgba(${leafCol[0]},${leafCol[1]},${leafCol[2]},${(.35+r()*.5)*a})`; g.beginPath(); g.ellipse(lx,ly,s*1.25,s*.75,r()*3,0,7); g.fill()}}
+  t.img=c; t.w=w; t.h=h; t.hgt=hgt; t.leaves=leaves.map(([x,y])=>[x-w/2,y-h]);
+}
+function layout(){
+  if(!trees.length)return;
+    const rows=[[],[],[],[],[]];
+  const srt=[...trees].sort((a,b)=>b.mc-a.mc);const cap=W<760?55:W<1100?100:srt.length;srt.forEach((t,i)=>{t.off=i>=cap;t.rank=i/Math.max(1,Math.min(cap,srt.length)-1)});
+  srt.forEach((t,i)=>{t.row=i<6?[1,2,1,2,0,1][i]:Math.floor(rng(t.c)()*5);if(!t.off)rows[t.row].push(t)});
+  rows.forEach((list,ri)=>{const n=list.length;list.sort((a,b)=>rng(a.c)()-rng(b.c)());list.forEach((t,i)=>{const r=rng(t.c);t.x=(i+.5)/n*W+(r()-.5)*(W/n)*.7;t.y=H*ROWS[ri].y+(r()-.5)*14;paintTree(t)})});
+  trees.sort((a,b)=>a.y-b.y);
+}
+
+/* ---------- particles ---------- */
+const parts=[];
+function pulse(t,kind,amt){
+  if(!t.img)return; const L=t.leaves[(Math.random()*t.leaves.length)|0]||[0,-t.hgt];
+  if(kind==="buy")parts.push({k:"buy",t,p:0,tx:L[0],ty:L[1],sz:2+Math.min(4,Math.log10(1+amt*200))});
+  else parts.push({k:"sell",x:t.x+L[0],y:t.y+L[1],vy:.4+Math.random()*.5,ph:Math.random()*6,life:1,base:t.y});
+  t.glow=1;
+}
+/* ---------- draw ---------- */
+let mouse={x:-1,y:-1}, hover=null, tm=0;
+function ground(){
+  for(let i=0;i<ROWS.length;i++){const y=H*ROWS[i].y;ctx.fillStyle=["#0c150f","#0d1610","#0e1711","#0f1912","#111c14"][i];ctx.beginPath();ctx.moveTo(0,H);
+    for(let x=0;x<=W;x+=40)ctx.lineTo(x,y+Math.sin(x/(180+i*60)+i*2)*10+6);ctx.lineTo(W,H);ctx.fill()}
+}
+function frame(now){
+  tm=now/1000; ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#0a110d");sky.addColorStop(1,"#0c1510");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  ground();
+  for(const t of trees){ if(!t.img||t.off)continue;
+    const grow=t.born?Math.min(1,(tm-t.born)/3):1, sway=Math.sin(tm*.8+t.x*.01)*.012*(1+(t.glow||0)*2);
+    ctx.save(); ctx.translate(t.x,t.y); ctx.transform(1,0,sway,1,0,0); ctx.scale(grow,grow);
+    if(t.glow>0){ctx.shadowColor="rgba(169,201,143,.8)";ctx.shadowBlur=18*t.glow;t.glow=Math.max(0,t.glow-.012)}
+    ctx.globalAlpha=hover&&hover!==t?.8:1; ctx.drawImage(t.img,-t.w/2,-t.h,t.w,t.h); ctx.restore();
+    if(t===hover||t.label){ctx.font="500 11px JetBrains Mono";ctx.fillStyle=t===hover?"#f3efe4":"rgba(163,171,159,.8)";ctx.textAlign="center";ctx.fillText(t.s,t.x,t.y+16)}
+    if(t.born&&tm-t.born<20){ctx.fillStyle="rgba(255,255,255,"+(.6+.4*Math.sin(tm*4))+")";ctx.font="700 10px JetBrains Mono";ctx.textAlign="center";ctx.fillText("NEW · "+t.s,t.x,t.y-t.hgt*grow-10)}
+  }
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];
+    if(p.k==="buy"){p.p+=.018;const e=p.p<.6?p.p/.6:1, x=p.t.x+p.tx*e*.2+p.tx*(e>.5?(e-.5)*1.6:0)*.8, y=p.t.y+(p.ty)*e;
+      ctx.fillStyle=`rgba(200,232,170,${1-Math.max(0,p.p-.6)*2.5})`;ctx.shadowColor="#a9c98f";ctx.shadowBlur=14;ctx.beginPath();ctx.arc(x,y,p.sz*(p.p>.6?1+(p.p-.6)*4:1),0,7);ctx.fill();ctx.shadowBlur=0;if(p.p>1)parts.splice(i,1)}
+    else{p.y+=p.vy;p.x+=Math.sin(tm*2+p.ph)*.6;if(p.y>p.base+4){p.life-=.02}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.sin(tm*3+p.ph));ctx.fillStyle=`rgba(224,178,92,${Math.max(0,p.life)})`;ctx.beginPath();ctx.ellipse(0,0,4,2.2,0,0,7);ctx.fill();ctx.restore();if(p.life<=0)parts.splice(i,1)}
+  }
+  requestAnimationFrame(frame);
+}
+/* ---------- hover / click ---------- */
+function pick(x,y){let best=null;for(const t of trees){if(!t.img||t.off)continue;const dx=Math.abs(x-t.x),top=t.y-t.hgt;if(dx<t.w*.36&&y>top&&y<t.y+8){if(!best||t.y>best.y)best=t}}return best}
+cv.addEventListener("mousemove",e=>{mouse={x:e.clientX,y:e.clientY};hover=pick(e.clientX,e.clientY);cv.style.cursor=hover?"pointer":"default";const tip=$("tip");
+  if(!hover){tip.style.display="none";return}
+  const t=hover;tip.innerHTML=`<b>${esc(t.n)}</b><div class="r"><span>${esc(t.s)}</span><em>${usd(t.mc)}</em></div><div class="r"><span>trades 24h</span><em>${t.tr} · ${t.b}↑ ${t.sl}↓</em></div><div class="r"><span>to graduation</span><em>${Math.round(t.p*100)}%</em></div><div class="bar"><i style="width:${Math.min(100,t.p*100)}%"></i></div><small>click to dig up the roots</small>`;
+  tip.style.display="block";tip.style.left=Math.min(W-220,e.clientX+16)+"px";tip.style.top=Math.max(70,e.clientY-20)+"px"});
+cv.addEventListener("mouseleave",()=>{hover=null;$("tip").style.display="none"});
+cv.addEventListener("click",e=>{const t=pick(e.clientX,e.clientY);if(t)openRoots(t)});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tick=(cls,a,b)=>{const d=document.createElement("div");d.className=cls;d.innerHTML=`<b>${a}</b><span>${b}</span>`;const el=$("tick");el.prepend(d);while(el.children.length>5)el.lastChild.remove()};
+
+/* ---------- live ---------- */
+async function ethPrice(){const s=await rpc("eth_call",[{to:POOL,data:"0x3850c7bd"},"latest"]);const q=Number(BigInt("0x"+word(s,0)))/2**96;ETH=q*q*1e12;$("nE").textContent="$"+ETH.toFixed(0)}
+async function refreshCaps(){
+  const list=trees.filter(t=>t.c);const calls=list.flatMap(t=>[[t.c,SEL.quoteReserve],[t.c,SEL.tokenReserve],[t.c,SEL.realQuoteReserve],[t.c,SEL.graduationThreshold]]);
+  for(let i=0;i<calls.length;i+=400){const out=await multicall(calls.slice(i,i+400));for(let j=0;j<out.length;j+=4){const t=list[(i+j)/4];if(!out[j]||!out[j+1])continue;
+    const qr=Number(big(out[j],0)),tr=Number(big(out[j+1],0))/1e18,rq=Number(big(out[j+2],0)),gt=Number(big(out[j+3],0));
+    const price=t.q==="USDG"?qr/1e6/tr:qr/1e18/tr*ETH, mc=price*1e9; if(isFinite(mc)&&mc>0){const old=t.mc;t.mc=mc;t.p=gt?rq/gt:t.p;if(Math.abs(mc-old)/old>.12)paintTree(t)}}}
+}
+let last=0;
+async function poll(){
+  try{
+    const h=parseInt(await rpc("eth_blockNumber",[]),16); if(!last)last=h-60; const from=last+1, to=Math.min(h,from+CHUNK-1);
+    if(to>=from){
+      const logs=await rpc("eth_getLogs",[{fromBlock:hex(from),toBlock:hex(to),topics:[[T_BUY,T_SELL,T_LAUNCH]]}]);
+      for(const l of logs){
+        if(l.topics[0]===T_LAUNCH&&l.address.toLowerCase()===LAUNCHPAD){sprout(l);continue}
+        const t=byCurve.get(l.address.toLowerCase()); if(!t||t.off)continue; seen++;
+        const isBuy=l.topics[0]===T_BUY, dec=t.q==="USDG"?1e6:1e18, amt=Number(isBuy?big(l.data,0):big(l.data,1))/dec;
+        if(isBuy){t.b++;t.tr++}else{t.sl++;t.tr++}
+        pulse(t,isBuy?"buy":"sell",amt); tick(isBuy?"buy":"sell",(isBuy?"BUY ":"SELL ")+esc(t.s),`${amt.toFixed(amt<.01?4:3)} ${t.q}`);
+      }
+      last=to; $("nX").textContent=seen;
+    }
+    head=h; $("blk").textContent="block "+h.toLocaleString("en-US");
+  }catch(e){ $("blk").textContent="retrying…" }
+  setTimeout(poll,4000);
+}
+async function sprout(l){
+  const token="0x"+l.topics[1].slice(26),curve="0x"+l.topics[2].slice(26),dev="0x"+l.topics[3].slice(26);
+  if(byCurve.has(curve))return;
+  let s="NEW",n="New token",q="ETH";try{const o=await multicall([[token,SEL.symbol],[token,SEL.name],[curve,SEL.pairToken]]);s=str(o[0]);n=str(o[1]);const pt="0x"+(o[2]||"").slice(26);if(pt.toLowerCase()===USDG)q="USDG";else if(!/^0x0+$/.test(pt))return}catch{}
+  const t={t:token,c:curve,s,n,q,mc:400,p:0,gr:false,tr:1,b:1,sl:0,dev,lb:parseInt(l.blockNumber),born:tm,row:4};
+  t.x=60+Math.random()*(W-120); t.y=H*ROWS[4].y+(Math.random()-.5)*12; paintTree(t); trees.push(t); trees.sort((a,b)=>a.y-b.y); byCurve.set(curve,t); byToken.set(token,t);
+  $("nT").textContent=trees.length; tick("new","SPROUT "+esc(s),"launched just now");
+}
+
+/* ---------- roots ---------- */
+let digId=0;
+async function getLogsRange(addr,from,to,onStep){
+  const ranges=[];for(let a=from;a<=to;a+=CHUNK)ranges.push([a,Math.min(to,a+CHUNK-1)]);
+  const out=[];let done=0,i=0;
+  async function worker(){while(i<ranges.length){const [a,b]=ranges[i++];const l=await rpc("eth_getLogs",[{address:addr,fromBlock:hex(a),toBlock:hex(b),topics:[T_XFER]}]);out.push(...l);onStep(++done,ranges.length)}}
+  await Promise.all([worker(),worker(),worker()]); return out;
+}
+function setProg(txt,f){$("rpt").textContent=txt;$("rpb").style.width=Math.round(f*100)+"%"}
+async function openRoots(t){
+  const id=++digId; $("roots").classList.add("on"); $("rn").innerHTML=`${esc(t.n)}<small>${esc(t.s)}</small>`;
+  $("rm").innerHTML=`<span>mcap <b>${usd(t.mc)}</b></span><span>to graduation <b>${Math.round(t.p*100)}%</b></span><span>trades 24h <b>${t.tr}</b></span>`;
+  $("rs").innerHTML="";$("rt").innerHTML="";$("rnote").textContent="";$("rp").style.display="block";$("rsvg").innerHTML="";
+  $("rl").innerHTML=`<a href="https://ponsfamily.com/launchpad/${t.t}" target="_blank" rel="noopener">Pons ↗</a><a href="${EXP}/token/${t.t}" target="_blank" rel="noopener">Explorer ↗</a>`;
+  try{
+    if(!head)head=parseInt(await rpc("eth_blockNumber",[]),16);
+    let lb=t.lb; if(!lb&&t.la){const b=await rpc("eth_getBlockByNumber",[hex(head),false]);lb=Math.max(0,head-Math.ceil((parseInt(b.timestamp,16)-t.la)/BLOCK_S)-3000)}
+    if(!lb)throw new Error("launch block unknown");
+    const age=head-lb, full=age<=30*CHUNK; const wins=full?[[lb,head]]:[[lb,lb+3*CHUNK-1],[head-27*CHUNK,head]];
+    const total=wins.reduce((s,[a,b])=>s+Math.ceil((b-a+1)/CHUNK),0);let base=0;const logs=[];
+    for(const [a,b] of wins){const l=await getLogsRange(t.t,a,b,(d)=>{if(id===digId)setProg(`Reading transfers · ${base+d} of ${total} block ranges`,(base+d)/total*.85)});base+=Math.ceil((b-a+1)/CHUNK);logs.push(...l)}
+    if(id!==digId)return;
+    logs.sort((x,y)=>parseInt(x.blockNumber)-parseInt(y.blockNumber)||parseInt(x.logIndex)-parseInt(y.logIndex));
+    const curve=t.c, dev=(t.dev||"").toLowerCase(); const addrs=new Set(); const fromDev=new Map(), lbBuy=new Map(), early=new Map(), peer=new Map();
+    let devBuy=0,devLater=0,devSold=0,devBurn=0,firstBlock=null;
+    for(const l of logs){const f="0x"+l.topics[1].slice(26),to="0x"+l.topics[2].slice(26),v=Number(BigInt(l.data))/1e18,bn=parseInt(l.blockNumber);
+      if(f===curve&&firstBlock===null)firstBlock=bn;
+      if(!DEAD.has(to)&&to!==curve)addrs.add(to);
+      if(f===curve){ if(to===dev){if(bn===firstBlock||bn-(t.lb||bn)<=2)devBuy+=v;else devLater+=v} else if(firstBlock!==null&&bn===firstBlock)lbBuy.set(to,(lbBuy.get(to)||0)+v); else if(firstBlock!==null&&bn-firstBlock<=27)early.set(to,(early.get(to)||0)+v)}
+      if(f===dev&&to===curve)devSold+=v; if(f===dev&&DEAD.has(to))devBurn+=v;
+      if(f===dev&&to!==curve&&!DEAD.has(to))fromDev.set(to,(fromDev.get(to)||0)+v);
+      if(f!==curve&&f!==dev&&!DEAD.has(f)&&to!==curve&&!DEAD.has(to))peer.set(to,f);
+    }
+    if(dev)addrs.add(dev);
+    setProg("Checking live balances…",.9);
+    const list=[...addrs];const bal=new Map();
+    for(let i=0;i<list.length;i+=300){const o=await multicall(list.slice(i,i+300).map(a=>[t.t,SEL.balanceOf+pad(a)]));o.forEach((h,j)=>{const v=h?Number(BigInt(h.slice(0,66)))/1e18:0;if(v>0)bal.set(list[i+j],v)})}
+    if(id!==digId)return;
+    const SUP=1e9; const holders=[...bal.entries()].sort((a,b)=>b[1]-a[1]);
+    const pct=v=>v/SUP*100; const top10=holders.slice(0,10).reduce((s,[,v])=>s+v,0);
+    const devNow=bal.get(dev)||0; const lbTotal=[...lbBuy.keys()].reduce((s,a)=>s+(bal.get(a)||0),0); const earlyNow=[...early.keys()].reduce((s,a)=>s+(bal.get(a)||0),0);
+    const linkedNow=[...fromDev.keys()].reduce((s,a)=>s+(bal.get(a)||0),0);
+    const tagOf=a=>a===dev?"dev":lbBuy.has(a)?"lb":fromDev.has(a)?"lk":early.has(a)?"early":"";
+    // signals
+    const S=[];const add=(c,b,p)=>S.push(`<div class="s ${c}"><i></i><div><b>${b}</b><p>${p}</p></div></div>`);
+    if(dev){ const parts=[];if(devBuy)parts.push(`bought ${fmt(devBuy)} at launch`);if(devLater)parts.push(`bought ${fmt(devLater)} more later`);if(devSold)parts.push(`sold ${fmt(devSold)} back to the curve`);if(devBurn)parts.push(`sent ${fmt(devBurn)} to the dead address`);
+      if(devBuy>0||devLater>0) add(devNow/SUP>.05?"a":"g",`Dev holds ${pct(devNow).toFixed(2)}% now`,`Dev wallet ${short(dev)} ${parts.join(", ")}.`);
+      else add("n",`Dev holds ${pct(devNow).toFixed(2)}% now`,`Dev wallet ${short(dev)}. No buy seen in the launch transaction.`);
+      if(devSold>0&&devBuy>0) add(devSold>=devBuy*.9?"r":"a",`Dev sold ${Math.min(100,devSold/devBuy*100).toFixed(0)}% of the launch bag`,`${fmt(devSold)} tokens sent back to the curve from the dev wallet.`);
+    }
+    if(lbBuy.size) add(lbTotal/SUP>.05?"r":"a",`${lbBuy.size} wallet${lbBuy.size>1?"s":""} bought in the launch block`,`Same block as the launch, before anyone could see it. Together they still hold ${pct(lbTotal).toFixed(2)}%.`);
+    else add("g","Nobody else bought in the launch block","The first block of trading had only the dev buy.");
+    if(early.size) add(earlyNow/SUP>.08?"a":"n",`${early.size} wallet${early.size>1?"s":""} bought in the first 3 seconds`,`They hold ${pct(earlyNow).toFixed(2)}% today.`);
+    if(fromDev.size) add(linkedNow/SUP>.03?"r":"a",`${fromDev.size} wallet${fromDev.size>1?"s":""} got tokens straight from the dev`,`Wallet-to-wallet transfers, not trades. They hold ${pct(linkedNow).toFixed(2)}% now.`);
+    const tp=top10/SUP*100;add(tp>50?"r":tp>30?"a":"g",`Top 10 wallets hold ${tp.toFixed(1)}%`,`${holders.length} wallets with a balance${full?"":" seen in the windows we read"}. The curve itself is not counted.`);
+    $("rs").innerHTML=S.join("");
+    $("rt").innerHTML=holders.slice(0,12).map(([a,v])=>{const tg=tagOf(a);return `<tr><td><a href="${EXP}/address/${a}" target="_blank" rel="noopener">${short(a)}</a>${tg==="dev"?'<span class="tag dev">DEV</span>':tg==="lb"?'<span class="tag lb">LAUNCH BLOCK</span>':tg==="lk"?'<span class="tag lk">FROM DEV</span>':tg==="early"?'<span class="tag lk">FIRST 3S</span>':""}</td><td>${pct(v).toFixed(2)}%</td></tr>`}).join("");
+    drawRoots(t,holders.slice(0,22),tagOf,peer,SUP);
+    $("rp").style.display="none";
+    $("rnote").textContent=full?`Read every transfer from launch (block ${lb.toLocaleString("en-US")}) to now, then checked each wallet's live balance. Signals describe what happened on chain. They are not a verdict on the team.`:`This token is older, so we read the first ~2.6 hours after launch and the last 24 hours, then checked live balances. Wallets that did nothing in either window are not listed. Signals describe what happened on chain, not a verdict.`;
+  }catch(e){ if(id===digId){setProg("Could not read the chain right now: "+e.message+". Try again in a moment.",0)} }
+}
+function drawRoots(t,top,tagOf,peer,SUP){
+  const sv=$("rsvg"),w=460,cx=230,ty=46; let s=`<defs><radialGradient id="soil" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#16231a"/><stop offset="1" stop-color="#0c140f"/></radialGradient></defs><rect x="0" y="${ty}" width="${w}" height="${330-ty}" fill="url(#soil)" rx="12"/>`;
+  s+=`<path d="M${cx} ${ty} L${cx} 6" stroke="#f3efe4" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="10" r="16" fill="none" stroke="#a9c98f" stroke-width="1.5"/><text x="${cx}" y="${ty-14}" fill="#a3ab9f" font-family="JetBrains Mono" font-size="10" text-anchor="end" dx="-22">${esc(t.s)}</text>`;
+  const n=top.length;const col={dev:"#e0b25c",lb:"#d9785f",lk:"#e0b25c",early:"#c8b98a","":"#a9c98f"};
+  const pos=new Map();
+  top.forEach(([a,v],i)=>{const f=n>1?i/(n-1):.5, ang=(f-.5)*Math.PI*.92, depth=(i%3)*34+150+Math.random()*16, x=cx+Math.sin(ang)*200, y=ty+Math.cos(ang)*depth*.9+30;pos.set(a,[x,y])});
+  top.forEach(([a,v],i)=>{const [x,y]=pos.get(a),tg=tagOf(a),wd=Math.max(1,Math.sqrt(v/SUP*100)*2.6),c=col[tg];const len=Math.hypot(x-cx,y-ty)*1.3;
+    s+=`<path d="M${cx} ${ty} C${cx+(x-cx)*.15} ${ty+60}, ${x-(x-cx)*.2} ${y-70}, ${x} ${y}" fill="none" stroke="${c}" stroke-opacity="${tg?1:.7}" stroke-width="${wd.toFixed(1)}" stroke-linecap="round" ${tg==="lk"?'stroke-dasharray="4 4"':`stroke-dasharray="${len}" stroke-dashoffset="${len}"`} style="${tg==="lk"?"":`animation:grow 1.4s ${i*.05}s cubic-bezier(.3,.7,.2,1) forwards`}"/>`;
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2+wd*.6).toFixed(1)}" fill="${c}"><title>${a} · ${(v/SUP*100).toFixed(2)}%</title></circle>`;
+    if(i<8)s+=`<text x="${x.toFixed(1)}" y="${(y+16).toFixed(1)}" fill="#a3ab9f" font-family="JetBrains Mono" font-size="9" text-anchor="middle">${(v/SUP*100).toFixed(1)}%</text>`;
+  });
+  for(const [a,[x,y]] of pos){const f=peer.get(a);if(f&&pos.has(f)){const [x2,y2]=pos.get(f);s+=`<path d="M${x} ${y} Q${(x+x2)/2} ${Math.max(y,y2)+30} ${x2} ${y2}" fill="none" stroke="#e0b25c" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 3"/>`}}
+  s+=`<g font-family="JetBrains Mono" font-size="9.5" fill="#a3ab9f"><circle cx="20" cy="318" r="4" fill="#e0b25c"/><text x="28" y="321">dev / from dev</text><circle cx="130" cy="318" r="4" fill="#d9785f"/><text x="138" y="321">launch block</text><circle cx="232" cy="318" r="4" fill="#a9c98f"/><text x="240" y="321">holder</text><text x="440" y="321" text-anchor="end">thickness = share</text></g>`;
+  sv.innerHTML=`<style>@keyframes grow{to{stroke-dashoffset:0}}</style>`+s;
+}
+$("rx").onclick=()=>{$("roots").classList.remove("on");digId++};
+addEventListener("keydown",e=>{if(e.key==="Escape")$("rx").onclick()});
+$("find").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value.trim().toLowerCase();if(!q)return;
+  const t=byToken.get(q)||byCurve.get(q)||trees.find(x=>x.s.toLowerCase()===q.replace(/^\$/,""));
+  if(t){openRoots(t);t.glow=1;t.label=true}else{$("q").value="";$("q").placeholder="not in the forest right now"}});
+
+/* ---------- boot ---------- */
+(async()=>{
+  const d=await (await fetch("/canopy-index.json",{cache:"no-store"})).json(); ETH=d.eth; $("nL").textContent=d.at?d.at.slice(11,16)+" UTC":"–";
+  trees=d.tokens.map(x=>({...x})); for(const t of trees){byCurve.set(t.c,t);byToken.set(t.t,t)}
+  ["ATLAS"].forEach(s=>{const t=trees.find(x=>x.s===s);if(t)t.label=true});
+  $("nT").textContent=trees.length; resize(); requestAnimationFrame(frame);
+  try{await ethPrice()}catch{} poll(); try{await refreshCaps()}catch{} setInterval(()=>refreshCaps().catch(()=>{}),45000); setInterval(()=>ethPrice().catch(()=>{}),60000);
+})();
+</script>
+</body>
+</html>
