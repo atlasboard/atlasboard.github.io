@@ -6,6 +6,7 @@
 
 <p align="center">
 <a href="https://atlasboard.dev">atlasboard.dev</a> ·
+<a href="https://atlasboard.dev/canopy">Canopy</a> ·
 <a href="https://x.com/atlasboard_">X @atlasboard_</a> ·
 <a href="https://github.com/atlasboard/atlas-mcp">ATLAS MCP</a> ·
 <a href="docs/ARCHITECTURE.md">How it works</a> ·
@@ -19,6 +20,12 @@
 <img alt="license" src="https://img.shields.io/badge/license-MIT-77bb90?style=flat-square&labelColor=0a0c0e">
 </p>
 
+<p align="center">
+
+[![ATLASBOARD on HEY Research Lab](https://heyresearch.xyz/api/badge/atlasboard)](https://heyresearch.xyz/project/atlasboard?utm_source=badge&utm_medium=readme)
+
+</p>
+
 ---
 
 ## The board
@@ -28,6 +35,14 @@
 The home page is a board of 17 squares joined by wires. It powers on as you arrive, and it has a heartbeat: every few seconds ATLAS asks Robinhood Chain for the latest block, and when a new one lands a pulse runs from Console through every tool. Some squares show live numbers (ETH price, the latest block, NVDA against its oracle, price impact on 10k USDG), refreshed from the chain every 30 seconds.
 
 <p align="center"><img src="assets/heartbeat.jpg" alt="A new block sends a pulse across the board" width="80%"></p>
+
+## New: Canopy and Roots
+
+[atlasboard.dev/canopy](https://atlasboard.dev/canopy) grows every Pons token that traded in the last 24 hours as a live forest. Taller tree, bigger market cap. A buy sends light up the trunk, a sell drops a leaf, new launches sprout while you watch.
+
+Click any tree and **Roots** reads the token's transfers and live balances: what the dev holds now and whether they sold, wallets that bought in the launch block, wallets that got tokens straight from the dev, and the top 10 share. Every wallet links to the explorer. Facts, never a verdict.
+
+The tree list is rebuilt every hour from Robinhood Chain by [`tools/canopy-index.mjs`](tools/canopy-index.mjs) through [GitHub Actions](.github/workflows/canopy.yml) and published as [`canopy-index.json`](https://atlasboard.dev/canopy-index.json).
 
 ## All 17 tools are live
 
@@ -71,6 +86,10 @@ Before launch, every tool that writes to the chain was used once from a real wal
 - No predictions, no scores, not financial advice.
 
 More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and the threat model in [SECURITY.md](SECURITY.md).
+
+## Hourly burn
+
+Every hour, 25% of that hour's ATLAS creator fees buys ATLAS on Pons and the team wallet `0x5834e044c11aaecca82ebbdfe9e64a45d526ce20` sends it to `0x000000000000000000000000000000000000dEaD`. Every buy and burn is a public transaction; the running total is on [atlasboard.dev/supply](https://atlasboard.dev/supply).
 
 ## Run it yourself
 
