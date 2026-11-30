@@ -7,6 +7,8 @@
 <p align="center">
 <a href="https://atlasboard.dev">atlasboard.dev</a> ·
 <a href="https://atlasboard.dev/canopy">Canopy</a> ·
+<a href="https://atlasboard.dev/ledger">Ledger</a> ·
+<a href="https://atlasboard.dev/docs">Docs</a> ·
 <a href="https://x.com/atlasboard_">X @atlasboard_</a> ·
 <a href="https://github.com/atlasboard/atlas-mcp">ATLAS MCP</a> ·
 <a href="docs/ARCHITECTURE.md">How it works</a> ·
@@ -42,7 +44,7 @@ The home page is a board of 17 squares joined by wires. It powers on as you arri
 
 Click any tree and **Roots** reads the token's transfers and live balances: what the dev holds now and whether they sold, wallets that bought in the launch block, wallets that got tokens straight from the dev, and the top 10 share. Every wallet links to the explorer. Facts, never a verdict.
 
-The tree list is rebuilt every hour from Robinhood Chain by [`tools/canopy-index.mjs`](tools/canopy-index.mjs) through [GitHub Actions](.github/workflows/canopy.yml) and published as [`canopy-index.json`](https://atlasboard.dev/canopy-index.json).
+The tree list is rebuilt every hour from Robinhood Chain by [`tools/canopy-index.mjs`](tools/canopy-index.mjs) through [GitHub Actions](.github/workflows/canopy.yml) and published as [`canopy-index.json`](https://atlasboard.dev/canopy-index.json). Format and every data source: [atlasboard.dev/docs](https://atlasboard.dev/docs#api).
 
 ## All 17 tools are live
 
@@ -85,7 +87,13 @@ Before launch, every tool that writes to the chain was used once from a real wal
 - Memory is encrypted on your device (AES-256-GCM, PBKDF2); the password and the plaintext never leave the page.
 - No predictions, no scores, not financial advice.
 
-More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and the threat model in [SECURITY.md](SECURITY.md).
+Full docs at [atlasboard.dev/docs](https://atlasboard.dev/docs), more detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and the threat model in [SECURITY.md](SECURITY.md).
+
+## New: Ledger, the burn rule audited
+
+[atlasboard.dev/ledger](https://atlasboard.dev/ledger) checks every ATLAS burn since the hourly rule started against the creator fees it had to cover. For each burn it reads, straight from Robinhood Chain, the fees the Pons escrow credited to the team wallet since the burn before it, the ETH the team wallet spent buying ATLAS, and the ATLAS sent to the dead address. A burn is kept when the buy is at least 25% of those fees. Fees credited after the last burn are shown live as owed.
+
+The table is rebuilt every hour by [`tools/ledger.mjs`](tools/ledger.mjs) in the same [GitHub Action](.github/workflows/canopy.yml) and published as [`ledger.json`](https://atlasboard.dev/ledger.json). Run `node tools/ledger.mjs ledger.json` and you should get the same table.
 
 ## Hourly burn
 
