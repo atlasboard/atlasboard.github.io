@@ -1,0 +1,35 @@
+# Rebuilds canopy-index.json and ledger.json every hour from Robinhood Chain (no keys, no dependencies).
+# /canopy reads the forest index; /ledger reads the audit of the burn rule.
+name: canopy
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: canopy
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the forest index
+        run: node tools/canopy-index.mjs canopy-index.json
+      - name: Audit the burn rule
+        continue-on-error: true
+        run: node tools/ledger.mjs ledger.json
+      - name: Commit if it changed
+        run: |
+          git config user.name "atlas-canopy"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add canopy-index.json ledger.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "canopy: hourly forest index and burn ledger"
+          git pull --rebase
+          git push

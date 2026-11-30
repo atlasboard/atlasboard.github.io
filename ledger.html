@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledger · ATLAS</title>
+<meta name="description" content="Every ATLAS burn since the hourly rule started, checked on chain against the creator fees it had to cover. Rebuilt every hour, read-only, no keys.">
+<meta property="og:title" content="Ledger · ATLAS"><meta property="og:description" content="Every ATLAS burn, checked on chain against the fees it owed."><meta name="theme-color" content="#0a110d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a110d;--card:#101912;--card2:#152018;--ink:#f3efe4;--mute:#a3ab9f;--dim:#6f786c;--line:#1f2a22;--bd:#2b382e;--hi:#a9c98f;--amber:#e0b25c;--rust:#d9785f}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+body{background-image:radial-gradient(circle at 18% -10%,rgba(169,201,143,.10),transparent 45%),radial-gradient(circle at 100% 0,rgba(224,178,92,.05),transparent 40%);min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(10,17,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:700 13px "JetBrains Mono";letter-spacing:.16em;text-decoration:none}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--ink);position:relative}.brand i:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--hi)}
+.brand span{color:var(--hi);font-weight:500}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{font:600 12.5px "JetBrains Mono";color:var(--mute);text-decoration:none;padding:7px 10px;border-radius:30px;border:1.5px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--bd)}
+.stamp{display:inline-flex;align-items:center;gap:8px;font:500 11px "JetBrains Mono";color:var(--mute);background:var(--card2);border:1px solid var(--bd);padding:6px 12px;border-radius:30px}
+.stamp:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hi);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.hero{padding:72px 0 34px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:44px;align-items:end}
+.k{font:500 11.5px "JetBrains Mono";letter-spacing:.24em;color:var(--hi)}
+h1{font:400 clamp(42px,6vw,78px)/1 Newsreader;letter-spacing:-.02em;margin-top:16px}h1 em{color:var(--hi)}
+.lede{margin-top:18px;color:var(--mute);font-size:17px;line-height:1.6;max-width:600px}
+.score{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:26px 26px 22px;position:relative;overflow:hidden}
+.score .big{font:400 96px/.9 Newsreader;letter-spacing:-.03em}.score .big small{font-size:42px;color:var(--dim)}
+.score .lab{font:500 12px "JetBrains Mono";color:var(--mute);margin-top:12px;letter-spacing:.06em}
+.score .seal{position:absolute;right:18px;top:18px;border:2px solid var(--hi);color:var(--hi);font:700 11px "JetBrains Mono";letter-spacing:.18em;padding:6px 10px;border-radius:6px;transform:rotate(6deg)}
+.score .seal.bad{border-color:var(--rust);color:var(--rust)}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0 26px}
+.strip div{background:var(--card);padding:18px 18px 16px}
+.strip b{display:block;font:400 30px/1 Newsreader;color:var(--ink)}.strip span{display:block;margin-top:8px;font:500 11px "JetBrains Mono";color:var(--dim);letter-spacing:.06em}
+.pend{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(224,178,92,.09),rgba(224,178,92,.02));border:1px solid rgba(224,178,92,.35);border-radius:14px;padding:16px 20px;margin-bottom:30px}
+.pend .t{font:500 13px "JetBrains Mono";color:#e9d3a2;line-height:1.6}.pend .t b{color:var(--amber);font-weight:500}
+.pend .live{font:500 11px "JetBrains Mono";color:var(--mute);display:flex;align-items:center;gap:8px}
+.pend .live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);animation:bl 1.4s infinite}
+.tbl{border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:var(--card)}
+.th,.tr{display:grid;grid-template-columns:40px minmax(230px,1.7fr) repeat(3,minmax(84px,1fr)) minmax(104px,1fr) 84px 80px;gap:12px;align-items:center;padding:13px 18px}
+.th{font:500 10.5px "JetBrains Mono";letter-spacing:.14em;color:var(--dim);background:var(--card2);border-bottom:1px solid var(--bd)}
+.tr{font:400 13px "JetBrains Mono";color:var(--mute);border-bottom:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,background .2s}
+.tr.in{opacity:1;transform:none}.tr:last-child{border-bottom:0}.tr:hover{background:rgba(169,201,143,.04)}
+.tr .n{color:var(--dim)}.tr .w b{color:var(--ink);font-weight:500;display:block;white-space:nowrap}.tr .w i{font-style:normal;font-size:11px;color:var(--dim)}
+.tr .v{color:var(--ink)}.tr .burn{color:var(--hi)}
+.tr .lk{display:flex;gap:8px}.tr .lk a{font-size:11px;color:var(--mute);text-decoration:none;border-bottom:1px dotted var(--dim)}.tr .lk a:hover{color:var(--ink)}
+.chip{display:inline-block;font:700 10.5px "JetBrains Mono";letter-spacing:.14em;padding:5px 9px;border-radius:6px;border:1.5px solid}
+.chip.kept{color:var(--hi);border-color:rgba(169,201,143,.55)}.chip.short{color:var(--rust);border-color:rgba(217,120,95,.6)}.chip.extra{color:var(--amber);border-color:rgba(224,178,92,.5)}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin:54px 0 30px}
+.how h2{font:400 34px/1.05 Newsreader}.how h2 em{color:var(--hi)}
+.how p,.how li{color:var(--mute);font-size:15px;line-height:1.65}.how ol{padding-left:20px;margin-top:12px}.how li{margin:6px 0}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 20px}
+.box .r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font:400 12.5px "JetBrains Mono";color:var(--mute)}.box .r:first-child{border-top:0}
+.box .r a{color:var(--ink);text-decoration:none;word-break:break-all;text-align:right}.box .r a:hover{color:var(--hi)}
+pre{margin-top:14px;background:#070c09;border:1px solid var(--bd);border-radius:10px;padding:14px 16px;font:400 12.5px/1.6 "JetBrains Mono";color:#d8dccf;overflow:auto}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;font:400 12px "JetBrains Mono";color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.leafline{height:44px;margin:-8px 0 22px;opacity:.9}
+@media (max-width:980px){.hero,.how{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:last-child{grid-column:span 2}
+.th{display:none}.tr{grid-template-columns:1fr 1fr;gap:6px 14px;padding:16px}.tr>*:before{content:attr(data-l);display:block;font:500 9.5px "JetBrains Mono";letter-spacing:.14em;color:var(--dim);margin-bottom:2px}.tr .w{grid-column:span 2}.tr .n{display:none}nav a.o{display:none}}
+@media (max-width:640px){header .stamp{display:none}nav a[href="#how"]{display:none}nav a{white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tr{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="/" target="_self"><i></i>ATLAS <span>LEDGER</span></a>
+ <span class="stamp" id="upd">loading</span>
+ <nav><a href="/" target="_self">Home</a><a class="o" href="/canopy" target="_self">Canopy</a><a href="#how">How it's checked</a></nav>
+</div></header>
+
+<main class="wrap">
+ <section class="hero">
+  <div>
+   <span class="k">THE BURN RULE, AUDITED</span>
+   <h1>Every burn, checked against <em>the fees it owed.</em></h1>
+   <p class="lede">Since 29 Nov 2026, 10:00 UTC, a quarter of the creator fees credited to the ATLAS team wallet buys ATLAS, and all of it goes to the dead address. This page reads the chain and checks each burn against that rule. Nothing here is typed in by hand.</p>
+  </div>
+  <div class="score"><span class="seal" id="seal">KEPT</span>
+   <div class="big"><span id="kept">0</span><small> / <span id="checked">0</span></small></div>
+   <div class="lab">BURNS THAT MET THE 25% RULE</div>
+  </div>
+ </section>
+
+ <svg class="leafline" id="leafline" width="100%" viewBox="0 0 1100 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+ <div class="strip">
+  <div><b id="sFees">–</b><span>ETH FEES CREDITED</span></div>
+  <div><b id="sDue">–</b><span>ETH OWED (25%)</span></div>
+  <div><b id="sBought">–</b><span>ETH SPENT BUYING</span></div>
+  <div><b id="sBurned">–</b><span>ATLAS BURNED SINCE THE RULE</span></div>
+  <div><b id="sDead">–</b><span>OF SUPPLY AT 0x…dEaD</span></div>
+ </div>
+
+ <div class="pend" id="pend"><div class="t" id="pendT">Checking fees since the last burn…</div><span class="live" id="pendL">LIVE FROM CHAIN</span></div>
+
+ <div class="tbl" id="tbl">
+  <div class="th"><span>#</span><span>WINDOW (UTC)</span><span>FEES ETH</span><span>OWED 25%</span><span>BOUGHT ETH</span><span>ATLAS BURNED</span><span>STATUS</span><span>PROOF</span></div>
+ </div>
+
+ <section class="how" id="how">
+  <div>
+   <span class="k">HOW IT'S CHECKED</span>
+   <h2>Read from the chain, <em>every hour.</em></h2>
+   <ol>
+    <li><b>Fees.</b> Every <code>Credited</code> event the Pons fee escrow emits for the team wallet.</li>
+    <li><b>Burns.</b> Every ATLAS transfer from the team wallet to the dead address after the rule started.</li>
+    <li><b>Buys.</b> ATLAS arriving in the team wallet in a transaction the team wallet sent with ETH.</li>
+    <li>Each burn is matched to the fees credited since the burn before it. It is <b>kept</b> when the ETH spent buying is at least 25% of those fees, within 0.5% for wallet rounding.</li>
+    <li>Fees credited after the last burn show above as owed, live, until the next burn.</li>
+   </ol>
+   <p style="margin-top:14px">A GitHub Action rebuilds <code>ledger.json</code> once an hour. The script is in the repository: run it yourself and you should get the same table.</p>
+   <pre>node tools/ledger.mjs ledger.json</pre>
+  </div>
+  <div class="box" id="addr"></div>
+ </section>
+</main>
+<footer><div class="wrap"><span>ATLAS · ledger of the burn rule</span><span id="foot">read-only · no keys · Robinhood Chain</span></div></footer>
+
+<script>
+const RPC="https://rpc.mainnet.chain.robinhood.com",EXP="https://robinhoodchain.blockscout.com";
+const $=id=>document.getElementById(id);
+const f=(x,d=6)=>Number(x).toLocaleString("en-US",{minimumFractionDigits:Math.min(d,4),maximumFractionDigits:d});
+const n0=x=>Math.round(x).toLocaleString("en-US");
+const tm=s=>{const d=new Date(s);return d.toISOString().slice(5,10).replace("-","/")+" "+d.toISOString().slice(11,16)};
+const ago=s=>{const m=Math.round((Date.now()-new Date(s))/60000);return m<1?"just now":m<60?m+" min ago":Math.round(m/60)+" h ago"};
+function count(el,to,dec=0,ms=900){const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=dec?f(to*e,dec):n0(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+async function rpc(m,p){const j=await (await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:m,params:p})})).json();if(j.error)throw new Error(j.error.message);return j.result}
+const pad=a=>"0x"+a.slice(2).toLowerCase().padStart(64,"0");
+
+fetch("ledger.json?"+Date.now()).then(r=>r.json()).then(D=>{
+ const T=D.totals;
+ $("upd").textContent="rebuilt "+ago(D.updated);$("upd").title=D.updated;
+ count($("kept"),T.kept);count($("checked"),T.checked);
+ if(T.kept<T.checked){$("seal").textContent="CHECK";$("seal").classList.add("bad")}
+ count($("sFees"),T.feesEth,4);count($("sDue"),T.dueEth,4);count($("sBought"),T.boughtEth,4);count($("sBurned"),T.burnedSinceRule);$("sDead").textContent=T.deadPct.toFixed(2)+"%";
+ // leaves along the line, one per burn
+ const L=$("leafline"),N=D.rows.length;let svg='<path d="M0 30 C 300 10, 800 10, 1100 30" stroke="#2b382e" fill="none" stroke-width="1.5"/>';
+ D.rows.slice().reverse().forEach((r,i)=>{const x=30+i*(1040/Math.max(1,N-1)),y=30-16*Math.sin(Math.PI*x/1100)+ (i%2?6:-6);const c=r.status==="short"?"#d9785f":r.status==="extra"?"#e0b25c":"#a9c98f";svg+=`<g style="opacity:0;transition:opacity .4s ${i*60}ms" class="lf"><line x1="${x}" y1="${30-16*Math.sin(Math.PI*x/1100)}" x2="${x}" y2="${y}" stroke="#2b382e"/><ellipse cx="${x}" cy="${y}" rx="4.5" ry="7" fill="${c}" transform="rotate(${i%2?25:-25} ${x} ${y})"/></g>`});
+ L.innerHTML=svg;requestAnimationFrame(()=>L.querySelectorAll(".lf").forEach(g=>g.style.opacity=1));
+ // table
+ const tb=$("tbl");D.rows.forEach((r,i)=>{const d=document.createElement("div");d.className="tr";
+  d.innerHTML=`<span class="n" data-l="#">${r.n}</span><span class="w" data-l="WINDOW (UTC)"><b>${tm(r.from)} → ${tm(r.at)}</b><i>burn at block ${r.block.toLocaleString("en-US")}</i></span><span data-l="FEES ETH">${f(r.feesEth)}</span><span class="v" data-l="OWED 25%">${f(r.dueEth)}</span><span class="v" data-l="BOUGHT ETH">${f(r.boughtEth)}</span><span class="burn" data-l="ATLAS BURNED">${n0(r.burned)}</span><span data-l="STATUS"><span class="chip ${r.status}">${r.status.toUpperCase()}</span></span><span class="lk" data-l="PROOF">${r.buyTx?`<a href="${EXP}/tx/${r.buyTx}" target="_blank" rel="noopener">buy</a>`:""}<a href="${EXP}/tx/${r.burnTx}" target="_blank" rel="noopener">burn</a></span>`;
+  tb.appendChild(d);setTimeout(()=>d.classList.add("in"),120+i*55)});
+ // addresses
+ const A=D.addresses;$("addr").innerHTML=[["ATLAS token",A.token],["team wallet",A.team],["Pons fee escrow",A.escrow],["dead address",A.dead]].map(([k,v])=>`<div class="r"><span>${k}</span><a href="${EXP}/address/${v}" target="_blank" rel="noopener">${v}</a></div>`).join("")+`<div class="r"><span>rule since</span><a>${D.rule.since.replace("T"," ").slice(0,16)} UTC</a></div><div class="r"><span>share</span><a>25% of credited fees</a></div><div class="r"><span>last rebuild</span><a>block ${D.block.toLocaleString("en-US")}</a></div>`;
+ // pending: start from the snapshot, then recheck live from the chain
+ const showPend=(fee,due,note)=>{$("pendT").innerHTML=fee>0?`Since the last burn (${tm(D.pending.since||D.updated)} UTC): <b>${f(fee)} ETH</b> in fees credited, so <b>${f(due)} ETH</b> is owed to the next burn.${note||""}`:`No fees credited since the last burn. Nothing is owed right now.${note||""}`};
+ showPend(D.pending.feesEth,D.pending.dueEth);
+ (async()=>{try{
+  const last=D.rows.length?D.rows[0].block:D.block,head=parseInt(await rpc("eth_blockNumber",[]),16);let wei=0n,newBurn=false;
+  for(let a=last+1;a<=head;a+=29000){const to="0x"+Math.min(head,a+28999).toString(16),fr="0x"+a.toString(16);
+   for(const l of await rpc("eth_getLogs",[{address:A.escrow,topics:["0x4e45da441832cf53bdaa69235704fc0575e68210f459ee1562911024b12967d5",pad(A.team)],fromBlock:fr,toBlock:to}]))wei+=BigInt(l.data.slice(0,66));
+   if((await rpc("eth_getLogs",[{address:A.token,topics:["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",pad(A.team),pad(A.dead)],fromBlock:fr,toBlock:to}])).length)newBurn=true}
+  const fee=Number(wei)/1e18;showPend(fee,fee/4,newBurn?" A new burn landed after this rebuild; it joins the table on the next hourly run.":"");
+  $("pendL").textContent="LIVE · BLOCK "+head.toLocaleString("en-US");
+ }catch(e){$("pendL").textContent="SNAPSHOT · live check unavailable"}})();
+}).catch(()=>{$("pendT").textContent="Could not load ledger.json."});
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{
+ "updated": "2026-11-30T15:47:53.000Z",
+ "block": 126634274,
+ "rule": {
+  "since": "2026-11-29T10:00:00.000Z",
+  "share": 0.25,
+  "text": "25% of the creator fees credited to the team wallet buys ATLAS, and all of it is sent to the dead address."
+ },
+ "addresses": {
+  "token": "0x95dd0f4943ab2c9304004f87efcfab325c360da3",
+  "team": "0x5834e044c11aaecca82ebbdfe9e64a45d526ce20",
+  "escrow": "0xd3afeb2a57f70ef218aa82451c51b2fb0416ac9e",
+  "dead": "0x000000000000000000000000000000000000dEaD"
+ },
+ "totals": {
+  "burns": 13,
+  "kept": 13,
+  "checked": 13,
+  "feesEth": 0.18309499534703932,
+  "dueEth": 0.04577374883675983,
+  "boughtEth": 0.045821,
+  "burnedSinceRule": 9256449.683,
+  "deadTotal": 42249401.056,
+  "supply": 1000000000,
+  "deadPct": 4.2249
+ },
+ "pending": {
+  "feesEth": 0.003398658722062724,
+  "dueEth": 0.000849664680515681,
+  "since": "2026-11-30T15:36:54.000Z"
+ },
+ "rows": [
+  {
+   "n": 13,
+   "from": "2026-11-30T15:08:57.000Z",
+   "at": "2026-11-30T15:36:54.000Z",
+   "feesEth": 0.017477716752748503,
+   "dueEth": 0.004369429188187125,
+   "boughtEth": 0.004369,
+   "burned": 572451.151,
+   "status": "kept",
+   "buyTx": "0xe4571e029e1ff601918b5d1db6939cd1e733b55e16b8e5d954928831df573125",
+   "burnTx": "0xa169f7b2a42ed34c5744615619bf17b4b8338a5caf0c301161d5595070222cd0",
+   "block": 126627772
+  },
+  {
+   "n": 12,
+   "from": "2026-11-30T14:22:49.000Z",
+   "at": "2026-11-30T15:08:57.000Z",
+   "feesEth": 0.01715809608947119,
+   "dueEth": 0.004289524022367797,
+   "boughtEth": 0.00429,
+   "burned": 681977.9,
+   "status": "kept",
+   "buyTx": "0x29ea1d97840756d3af33c701967255bbf1eb758de939a8c3b9f61bbb6c196aa6",
+   "burnTx": "0x6efdc6fcb942d54f7126e82638d6226d16a808f2eee93526db4f8f216117aa06",
+   "block": 126611163
+  },
+  {
+   "n": 11,
+   "from": "2026-11-30T09:36:11.000Z",
+   "at": "2026-11-30T14:22:49.000Z",
+   "feesEth": 0.007810372744983619,
+   "dueEth": 0.001952593186245904,
+   "boughtEth": 0.002,
+   "burned": 441875.263,
+   "status": "kept",
+   "buyTx": "0xf9e185054c21b3d2605d2f2037c0c343e6405285042fa62e8d340c4e516e953a",
+   "burnTx": "0xbc3586a17db9c44db196d3c4088f1610aba2aedac43b01485669890d35db09b6",
+   "block": 126583656
+  },
+  {
+   "n": 10,
+   "from": "2026-11-30T08:23:55.000Z",
+   "at": "2026-11-30T09:36:11.000Z",
+   "feesEth": 0.009424234902866084,
+   "dueEth": 0.002356058725716521,
+   "boughtEth": 0.002356,
+   "burned": 534529.938,
+   "status": "kept",
+   "buyTx": "0x3fb80e4eb0833f2bb8745a88d6f7a040159c573447387951d22e7c226e212430",
+   "burnTx": "0xb14a83264972232d3b9c277c4f7f226fe587a6a0f20edf12d771537c04cd0a0f",
+   "block": 126421165
+  },
+  {
+   "n": 9,
+   "from": "2026-11-29T23:39:19.000Z",
+   "at": "2026-11-30T08:23:55.000Z",
+   "feesEth": 0.009629022963880615,
+   "dueEth": 0.002407255740970154,
+   "boughtEth": 0.002407,
+   "burned": 535174.703,
+   "status": "kept",
+   "buyTx": "0x20d06b2bb91c0293c1e4ee94a3a315023cb995bc98213419392df1fabb984043",
+   "burnTx": "0x50f2c34c7fb2a8fc1c3582952bbd847d083383cb468ae025d4050c884d7081a0",
+   "block": 126381295
+  },
+  {
+   "n": 8,
+   "from": "2026-11-29T22:14:39.000Z",
+   "at": "2026-11-29T23:39:19.000Z",
+   "feesEth": 0.004004131910668481,
+   "dueEth": 0.00100103297766712,
+   "boughtEth": 0.001001,
+   "burned": 235270.16,
+   "status": "kept",
+   "buyTx": "0xb5e51a49a6b14fb27964668ea6f836c83b3ac0d3cbfcf72034ad08df1e911883",
+   "burnTx": "0x09442d6af576a12e36d9d34a7b3c4348084a1b446735025c0b02db3248c19e7d",
+   "block": 126102843
+  },
+  {
+   "n": 7,
+   "from": "2026-11-29T17:56:12.000Z",
+   "at": "2026-11-29T22:14:39.000Z",
+   "feesEth": 0.02778362372066311,
+   "dueEth": 0.006945905930165777,
+   "boughtEth": 0.006946,
+   "burned": 1802304.972,
+   "status": "kept",
+   "buyTx": "0x5202715209f2ead64a2c9e1f8aee5cf834b4f4160f68ca0b34a9ae0797d25bb4",
+   "burnTx": "0xb2e07985eba20ffac685a4855edc51f1f8c84fc0bebaa1798c29eee1ef74b901",
+   "block": 126059811
+  },
+  {
+   "n": 6,
+   "from": "2026-11-29T14:01:43.000Z",
+   "at": "2026-11-29T17:56:12.000Z",
+   "feesEth": 0.008288635485577137,
+   "dueEth": 0.002072158871394284,
+   "boughtEth": 0.002072,
+   "burned": 417360.986,
+   "status": "kept",
+   "buyTx": "0x67d279ab73207e85479f50d9f61f4fcec46a6f855c543d7303b4c51bd78292e2",
+   "burnTx": "0x437dfdf856dab7f388f2ab5af9986e468d172a285399fadd83ad5261b75949a4",
+   "block": 125921507
+  },
+  {
+   "n": 5,
+   "from": "2026-11-29T13:01:16.000Z",
+   "at": "2026-11-29T14:01:43.000Z",
+   "feesEth": 0.013662762999446588,
+   "dueEth": 0.003415690749861646,
+   "boughtEth": 0.003416,
+   "burned": 581986.201,
+   "status": "kept",
+   "buyTx": "0xc9e50def2bfec4f520536597fca86b4489f20dec63fd5aa211afd4474ebd7833",
+   "burnTx": "0xdc4e8a0ffb8ad1d915561cebda82e84e1426ab2a020f932b2ff7ec0a7882d872",
+   "block": 125794255
+  },
+  {
+   "n": 4,
+   "from": "2026-11-29T11:59:38.000Z",
+   "at": "2026-11-29T13:01:16.000Z",
+   "feesEth": 0.003397812051491811,
+   "dueEth": 0.000849453012872952,
+   "boughtEth": 0.000849,
+   "burned": 137858.662,
+   "status": "kept",
+   "buyTx": "0x1a9f8b2e20dc7ab00f08b2d1ab5a3fea5c4104eebd6fdb384e2ac83982afaff3",
+   "burnTx": "0x67f4fa1e2b1b1b0cbb3dee3271536cc37d25d3488bb571d98004ff63bf02a79d",
+   "block": 125760988
+  },
+  {
+   "n": 3,
+   "from": "2026-11-29T11:00:57.000Z",
+   "at": "2026-11-29T11:59:38.000Z",
+   "feesEth": 0.010324704581301945,
+   "dueEth": 0.002581176145325485,
+   "boughtEth": 0.002581,
+   "burned": 401908.092,
+   "status": "kept",
+   "buyTx": "0x39bc8bf0dbc495d98a1dfc855e04503cc064a26d2e53cb80e88e2bc26d8196df",
+   "burnTx": "0x214cda96011e3ef67b4e5eca379eccb3b4e49315ae268b1cbe2a7e97dd79a6b7",
+   "block": 125727110
+  },
+  {
+   "n": 2,
+   "from": "2026-11-29T10:00:15.000Z",
+   "at": "2026-11-29T11:00:57.000Z",
+   "feesEth": 0.020971680131261817,
+   "dueEth": 0.005242920032815454,
+   "boughtEth": 0.005243,
+   "burned": 971900.245,
+   "status": "kept",
+   "buyTx": "0x25a5b3876639c6b5d4f8ed71adfb2c0769b8e46154f64ae9760e8dfd0828dd30",
+   "burnTx": "0x0d77e361a6b0ed813b50aa67feaa85d52f7514711fbaf812a2ff1dc900f2770c",
+   "block": 125696250
+  },
+  {
+   "n": 1,
+   "from": "2026-11-29T09:12:56.000Z",
+   "at": "2026-11-29T10:00:15.000Z",
+   "feesEth": 0.03316220101267843,
+   "dueEth": 0.008290550253169608,
+   "boughtEth": 0.008291,
+   "burned": 1941851.41,
+   "status": "kept",
+   "buyTx": "0x60007bebf8c87e808d9fec733f48532b117f64c180cce8c03132fa4bc6319d56",
+   "burnTx": "0xebe485015791cbc548981282ed902a68d4d891f010af418816ea0a7505689914",
+   "block": 125663574
+  }
+ ]
+}
