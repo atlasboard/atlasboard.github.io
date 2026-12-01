@@ -73,7 +73,8 @@ $("depBtn").onclick=async()=>{const btn=$("depBtn");btn.disabled=true;try{const 
  if(a!==TEAM&&!confirm("This is not the ATLAS team wallet. Deploy from it anyway?"))throw new Error("Stopped. Switch to the team wallet.");
  say("Simulating the deployment…");const gas=await R.rpc("eth_estimateGas",[{from:a,data:BYTECODE}]);
  say(`Simulation passed (${parseInt(gas,16).toLocaleString("en-US")} gas). Confirm in your wallet.`);
- const h=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:a,data:BYTECODE}]});say("Sent "+h.slice(0,10)+"… waiting for the block");
+ const gp=BigInt(await R.rpc("eth_gasPrice",[])),g=BigInt(gas)*13n/10n;
+ const h=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:a,data:BYTECODE,gas:"0x"+g.toString(16),maxFeePerGas:"0x"+(gp*2n).toString(16),maxPriorityFeePerGas:"0x0"}]});say("Sent "+h.slice(0,10)+"… waiting for the block");
  let rc=null;for(let i=0;i<90&&!rc;i++){rc=await R.rpc("eth_getTransactionReceipt",[h]);if(!rc)await new Promise(r=>setTimeout(r,2000))}
  if(!rc||rc.status!=="0x1")throw new Error("The deployment did not succeed.");
  const code=await R.rpc("eth_getCode",[rc.contractAddress,"latest"]);
