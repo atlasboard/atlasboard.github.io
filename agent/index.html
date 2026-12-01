@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent · ATLAS</title>
+<meta name="description" content="ATLAS Agent: tell it what you want on Robinhood Chain. It plans the steps with ATLAS tools, simulates the whole plan on mainnet, and you sign each transaction in your own wallet.">
+<meta property="og:title" content="Agent · ATLAS"><meta property="og:description" content="Say it. It plans, simulates, you sign."><meta name="theme-color" content="#0a110d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a110d;--card:#101912;--card2:#152018;--ink:#f3efe4;--mute:#a3ab9f;--dim:#6f786c;--line:#1f2a22;--bd:#2b382e;--hi:#a9c98f;--amber:#e0b25c;--rust:#d9785f}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+body{background-image:radial-gradient(circle at 80% -10%,rgba(169,201,143,.09),transparent 45%),radial-gradient(circle at 0 100%,rgba(169,201,143,.05),transparent 40%);min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(10,17,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:700 13px "JetBrains Mono";letter-spacing:.16em;text-decoration:none;white-space:nowrap}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--ink);position:relative}.brand i:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--hi)}
+.brand span{color:var(--hi);font-weight:500}
+header nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header nav a{font:600 12.5px "JetBrains Mono";color:var(--mute);text-decoration:none;padding:7px 11px;border-radius:30px;border:1.5px solid transparent;white-space:nowrap}
+header nav a:hover{color:var(--ink);border-color:var(--bd)}
+.k{font:500 11.5px "JetBrains Mono";letter-spacing:.24em;color:var(--hi)}
+h1{font:400 clamp(40px,6vw,78px)/1 Newsreader;letter-spacing:-.02em;margin-top:16px}h1 em,h2 em{color:var(--hi)}
+h2{font:400 clamp(26px,3vw,36px)/1.1 Newsreader}
+.lede{margin-top:16px;color:var(--mute);font-size:17px;line-height:1.6;max-width:680px}
+.hero{padding:60px 0 26px}
+.tag{display:inline-flex;gap:8px;margin-top:20px;font:600 11.5px "JetBrains Mono";letter-spacing:.12em;color:var(--hi);border:1.5px solid var(--hi);border-radius:30px;padding:7px 13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px}
+.n{display:block;font:600 11px "JetBrains Mono";letter-spacing:.2em;color:var(--hi);margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inp,select.inp,textarea.inp{width:100%;background:#07100b;border:1.5px solid var(--bd);border-radius:12px;color:var(--ink);padding:11px 13px;font:14px "JetBrains Mono"}
+textarea.inp{font:15px/1.5 Inter;min-height:64px;resize:vertical}.inp:focus{outline:0;border-color:var(--hi)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:30px;padding:11px 18px;font:600 14px Inter;cursor:pointer;text-decoration:none}.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--bd)}.btn.ghost:hover{border-color:var(--ink)}.btn.sm{padding:7px 12px;font-size:12.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips button{background:none;border:1.5px solid var(--bd);color:#ddd8cb;border-radius:30px;padding:7px 12px;font:13px Inter;cursor:pointer}.chips button:hover{border-color:var(--hi);color:var(--ink)}
+.chat{height:360px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;background:#0b140e;padding:14px;display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.m{max-width:92%;line-height:1.55;font-size:14.5px;white-space:pre-wrap;word-wrap:break-word}
+.m.you{align-self:flex-end;background:var(--ink);color:var(--bg);border-radius:14px 14px 4px 14px;padding:9px 13px}
+.m.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--bd);border-radius:14px 14px 14px 4px;padding:10px 13px}
+.m.tool{align-self:flex-start;font:12px/1.5 "JetBrains Mono";color:var(--dim)}.m.tool b{color:var(--hi);font-weight:500}
+.m.err{align-self:center;color:var(--rust);font:13px "JetBrains Mono"}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.step{border:1px solid var(--bd);border-radius:14px;padding:12px 14px;background:#0c150f}
+.step .h{display:flex;gap:10px;align-items:baseline}.step .h b{font:600 11px "JetBrains Mono";color:var(--hi);min-width:22px}.step .h span{font-size:14.5px;line-height:1.45}
+.step .r{font:12px/1.6 "JetBrains Mono";color:var(--mute);margin:6px 0 0 32px}.step .r .ok{color:var(--hi)}.step .r .no{color:var(--rust)}
+.step.done{border-color:rgba(169,201,143,.5)}.step.fail{border-color:rgba(217,120,95,.6)}
+.net{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.net span{font:600 13px "JetBrains Mono";border:1px solid var(--bd);border-radius:10px;padding:7px 10px}.net .up{color:var(--hi)}.net .dn{color:var(--rust)}
+.say{font:12.5px/1.6 "JetBrains Mono";color:var(--mute);margin-top:10px;min-height:20px;word-break:break-word}.say a{color:var(--hi)}.say.bad{color:var(--rust)}
+.note{font:12px/1.65 "JetBrains Mono";color:var(--dim);margin-top:10px}
+.warn{border:1px dashed var(--amber);color:var(--amber);border-radius:12px;padding:10px 12px;font:12.5px/1.6 "JetBrains Mono";margin-top:10px}
+.sec{padding:30px 0}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;background:var(--card);margin-top:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);color:#dcd8cc;vertical-align:top;line-height:1.5}.tbl td:first-child{color:var(--mute);white-space:nowrap}
+.ord{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px;font:13px/1.5 "JetBrains Mono";color:#dcd8cc}
+.ord small{display:block;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--hi);display:inline-block;margin-right:6px;animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.3}}
+.st{font:12.5px "JetBrains Mono";color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;font:400 12px "JetBrains Mono";color:var(--dim);margin-top:30px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.chat{height:300px}header nav a{padding:6px 8px;font-size:11.5px}header .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="/" target="_self"><i></i>ATLAS <span>AGENT</span></a>
+<nav><a href="/" target="_self">Home</a><a href="/roots/" target="_self">Roots</a><a href="/ledger" target="_self">Ledger</a><a href="#how">How it works</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="k">ATLAS AGENT · AI THAT ACTS, YOU SIGN</div>
+ <h1>Say it.<br><em>It plans. You sign.</em></h1>
+ <p class="lede">Tell the agent what you want on Robinhood Chain. It reads the chain, turns your sentence into steps with ATLAS tools, simulates the whole plan on mainnet so you see the exact result, and hands you each transaction to sign in your own wallet. It holds no key and can't send anything by itself.</p>
+ <span class="tag">◆ PLAN · SIMULATE THE WHOLE BUNDLE · SIGN STEP BY STEP</span>
+</section>
+
+<div class="grid">
+ <div class="card">
+  <span class="n">1 · TELL IT</span>
+  <div class="row"><input class="inp" id="key" type="password" placeholder="OpenRouter key, sk-or-… (stays in this tab)" autocomplete="off" style="flex:1;min-width:220px"><select class="inp" id="model" style="flex:1;min-width:200px"><option value="">loading models…</option></select></div>
+  <div class="chips" id="chips"><button>Do this hour's ATLAS burn</button><button>Swap 0.001 ETH to ATLAS and burn what I get</button><button>What's in my wallet?</button><button>Seal this note: we shipped Roots today</button></div>
+  <div class="chat" id="chat"><div class="m tool">Connect your wallet, paste an OpenRouter key, and say what you want. No key? Use the recipe on the right: it needs no AI.</div></div>
+  <div class="row"><textarea class="inp" id="ask" placeholder="e.g. claim my fees, swap a quarter to ATLAS and burn it" style="flex:1"></textarea></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="go" type="button">Plan it</button><button class="btn ghost" id="conn" type="button">Connect wallet</button><span class="st" id="who"></span></div>
+ </div>
+
+ <div class="card">
+  <span class="n">2 · THE PLAN</span>
+  <div class="row"><button class="btn ghost sm" id="recipe" type="button">Recipe: this hour's ATLAS burn</button><button class="btn ghost sm" id="clear" type="button">Clear</button></div>
+  <div class="note" id="pnote">No plan yet.</div>
+  <ol class="steps" id="steps" style="margin-top:10px"></ol>
+  <div class="net" id="net"></div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="sim" type="button" disabled>Simulate</button><button class="btn" id="exec" type="button" disabled>Sign step by step</button></div>
+  <div class="say" id="say"></div>
+ </div>
+</div>
+
+<section class="sec">
+ <div class="grid">
+  <div class="card">
+   <span class="n">3 · STANDING ORDERS</span>
+   <p class="note" style="margin-top:0;font-size:13px">The agent watches the chain while this tab is open and tells you when to act. It prepares the plan; it never signs.</p>
+   <div class="row" style="margin-top:10px"><select class="inp" id="otype" style="flex:1;min-width:200px"><option value="burn">ATLAS burn is due (fees owed ≥ a minimum)</option><option value="watch">A wallet moves a token</option></select></div>
+   <div class="row" id="oburn" style="margin-top:8px"><input class="inp" id="omin" placeholder="minimum owed in ETH, e.g. 0.0005" style="flex:1"></div>
+   <div class="row" id="owatch" style="margin-top:8px;display:none"><input class="inp" id="oaddr" placeholder="wallet 0x…" style="flex:1;min-width:200px"><input class="inp" id="otok" placeholder="token (ATLAS, USDG, 0x…) or blank for any" style="flex:1;min-width:200px"></div>
+   <div class="row" style="margin-top:10px"><button class="btn ghost" id="oadd" type="button">Add order</button><span class="st" id="otick"></span></div>
+   <div id="olist"></div>
+  </div>
+  <div class="card">
+   <span class="n">4 · WHAT HAPPENED</span>
+   <div id="log" class="note" style="margin-top:0;max-height:300px;overflow:auto">Nothing yet.</div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="how">
+ <h2>How it works, <em>plainly.</em></h2>
+ <div class="tw"><table class="tbl"><tbody>
+  <tr><td>The AI</td><td>Any model on OpenRouter that supports tool calling, with your own key. The key stays in this tab and goes only to OpenRouter.</td></tr>
+  <tr><td>Its tools</td><td>Read a wallet, read a token, the ATLAS burn status, quote a swap. Plan a claim of Pons fees, a swap (KyberSwap, exact-amount approvals), a transfer, a burn, a seal.</td></tr>
+  <tr><td>Simulation</td><td>The whole plan runs as one bundle on Robinhood Chain mainnet state (eth_simulateV1), so step 3 sees what steps 1 and 2 did. You see every token that moves before you sign.</td></tr>
+  <tr><td>Signing</td><td>One step at a time, each simulated again right before your wallet asks. A burn of "what the swap bought" uses the amount from the swap's real receipt.</td></tr>
+  <tr><td>Keys</td><td>None on any server. The agent can't move a thing without your signature.</td></tr>
+  <tr><td>Standing orders</td><td>Run in this tab only. Close it and they stop. Saved in this browser.</td></tr>
+  <tr><td>It can be wrong</td><td>Models make mistakes. That's why everything is simulated and labelled in plain words, and why you sign each step. Don't sign a step you don't understand.</td></tr>
+ </tbody></table></div>
+</section>
+</main>
+<footer><div class="wrap"><span>ATLAS Agent · say it, it plans, you sign</span><span>runs in your browser · no server · no keys held</span></div></footer>
+<script src="/agent/agent.min.js"></script>
+<script>
+(()=>{const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),eth=()=>window.ethereum;
+let me=null,key="",plan=null,sim=null,history=[],busy=false;
+const LOGK="atlas.agent.log",ORDK="atlas.agent.orders";
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const short=a=>a?a.slice(0,6)+"…"+a.slice(-4):"";
+function log(t){const l=store.get(LOGK,[]);l.unshift({t,at:new Date().toISOString().slice(0,16).replace("T"," ")});store.set(LOGK,l.slice(0,60));drawLog()}
+function drawLog(){const l=store.get(LOGK,[]);$("log").innerHTML=l.length?l.map(x=>`<div>${esc(x.at)} UTC · ${x.t}</div>`).join(""):"Nothing yet."}
+const add=(h,cls)=>{$("chat").insertAdjacentHTML("beforeend",`<div class="m ${cls}">${h}</div>`);$("chat").scrollTop=$("chat").scrollHeight};
+
+// wallet
+async function connect(){if(!eth())throw new Error("No wallet found in this browser.");[me]=await eth().request({method:"eth_requestAccounts"});me=me.toLowerCase();
+ if(parseInt(await eth().request({method:"eth_chainId"}),16)!==4663){try{await eth().request({method:"wallet_switchEthereumChain",params:[{chainId:"0x1237"}]})}catch(e){if(e.code===4902||/unrecognized|not added/i.test(e.message||""))await eth().request({method:"wallet_addEthereumChain",params:[{chainId:"0x1237",chainName:"Robinhood Chain",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:[AG.CFG.rpc],blockExplorerUrls:[AG.CFG.explorer]}]});else throw e}}
+ $("who").textContent="connected "+short(me)+(me===AG.CFG.team?" · ATLAS team wallet":"");$("conn").textContent="Connected";return me}
+$("conn").onclick=()=>connect().catch(e=>add(esc(e.message),"err"));
+
+// models
+(async()=>{try{const j=await (await fetch("https://openrouter.ai/api/v1/models")).json();const ms=(j.data||[]).filter(m=>(m.supported_parameters||[]).includes("tools"));
+ const pref=["openai/gpt-oss-120b:free","z-ai/glm-4.5-air:free","qwen/qwen3-coder:free","openai/gpt-oss-120b","google/gemini-2.5-flash","anthropic/claude-sonnet-4.5"];
+ ms.sort((a,b)=>((+a.pricing?.prompt||0)-(+b.pricing?.prompt||0)));
+ $("model").innerHTML=ms.map(m=>`<option value="${esc(m.id)}">${esc(m.name||m.id)}${(+m.pricing?.prompt||0)===0?" · free":""}</option>`).join("");
+ const p=pref.find(x=>ms.some(m=>m.id===x));if(p)$("model").value=p}catch{$("model").innerHTML='<option value="openai/gpt-oss-120b">openai/gpt-oss-120b</option>'}})();
+
+// plan view
+async function drawPlan(){const s=$("steps");if(!plan||!plan.steps.length){s.innerHTML="";$("pnote").textContent=plan&&plan.notes.length?plan.notes.join(" "):"No plan yet.";$("sim").disabled=$("exec").disabled=true;$("net").innerHTML="";return}
+ await AG.label(plan);$("pnote").innerHTML=`From ${short(plan.from)}${plan.from===AG.CFG.team?" (ATLAS team wallet)":""}. ${plan.notes.map(esc).join(" ")}`;
+ s.innerHTML=plan.steps.map((st,i)=>`<li class="step" id="st${i}"><div class="h"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(st.label)}</span></div><div class="r" id="sr${i}"></div></li>`).join("");$("sim").disabled=false;$("exec").disabled=true;$("net").innerHTML=""}
+async function moveText(m){const t=await AG.tokenMeta(m.token);return `${m.to===plan.from?'<span class="ok">+':'<span class="no">−'}${AG.fromUnits(m.amount,t.decimals,8)} ${esc(t.symbol)}</span>`}
+async function simulate(){if(!plan)return;$("sim").disabled=true;$("say").className="say";$("say").textContent="simulating the whole plan on Robinhood Chain mainnet…";
+ try{sim=await AG.simulate(plan);for(let i=0;i<plan.steps.length;i++){const r=sim.results[i];$("sr"+i).innerHTML=!r?"not reached":r.ok?(await Promise.all((r.moves||[]).map(moveText))).join(" · ")+` <span style="color:var(--dim)">· ${r.gas.toLocaleString("en-US")} gas</span>`||"ok":`<span class="no">✗ ${esc(r.error)}</span>`}
+  const net=[];for(const [k,v] of sim.net){if(v===0n)continue;const t=await AG.tokenMeta(k);net.push(`<span class="${v>0n?"up":"dn"}">${v>0n?"+":"−"}${AG.fromUnits(v<0n?-v:v,t.decimals,8)} ${esc(t.symbol)}</span>`)}
+  $("net").innerHTML=net.length?`<span style="border:0;padding:7px 0;color:var(--dim)">net for your wallet:</span>`+net.join(""):"";
+  $("say").innerHTML=sim.ok?"✓ the whole plan works on mainnet right now. Review the steps, then sign them one by one.":"✗ the plan fails in simulation, so nothing should be signed. See the step marked ✗.";$("say").className="say"+(sim.ok?"":" bad");
+  $("exec").disabled=!sim.ok;log(`simulated a ${plan.steps.length}-step plan: ${sim.ok?"works":"fails"}`)}catch(e){$("say").textContent=e.message;$("say").className="say bad"}$("sim").disabled=false}
+$("sim").onclick=simulate;$("clear").onclick=()=>{plan=null;sim=null;drawPlan();$("say").textContent=""};
+$("recipe").onclick=async()=>{try{$("say").className="say";$("say").textContent="reading the ATLAS burn status from the chain…";plan=await AG.burnPlan(AG.CFG.team);if(me&&me!==AG.CFG.team)plan.notes.push("Connect the ATLAS team wallet to sign this.");await drawPlan();const st=plan.status;
+ $("say").innerHTML=`Last burn ${st.lastBurn?new Date(st.lastBurn.time*1000).toISOString().slice(11,16)+" UTC":"–"} · fees since ${AG.fromUnits(st.fees,18,6)} ETH · owed (25%) <b>${AG.fromUnits(st.owed,18,6)} ETH</b> · claimable ${AG.fromUnits(st.claimable,18,6)} ETH`;if(plan.steps.length)await simulate()}catch(e){$("say").textContent=e.message;$("say").className="say bad"}};
+
+// execute
+$("exec").onclick=async()=>{const b=$("exec");b.disabled=true;try{if(!me)await connect();if(me!==plan.from)throw new Error(`This plan is for ${short(plan.from)}. Connect that wallet to sign it.`);
+ const done=[];for(let i=0;i<plan.steps.length;i++){const el=$("st"+i);$("say").className="say";
+  const r=await AG.executeStep(plan,i,done,tx=>eth().request({method:"eth_sendTransaction",params:[tx]}),m=>$("say").textContent=`step ${i+1} of ${plan.steps.length}: ${m}`);
+  done[i]=r;el.classList.add(r.ok?"done":"fail");$("sr"+i).innerHTML=`${r.ok?'<span class="ok">✓ done</span>':'<span class="no">✗ reverted</span>'} · <a href="${AG.CFG.explorer}/tx/${r.hash}" target="_blank" rel="noopener">${r.hash.slice(0,12)}…</a> · `+(await Promise.all(r.moves.map(moveText))).join(" · ");
+  log(`step ${i+1} ${r.ok?"done":"reverted"}: ${esc(plan.steps[i].label)} · <a href="${AG.CFG.explorer}/tx/${r.hash}" target="_blank" rel="noopener">tx</a>`);if(!r.ok)throw new Error("A step reverted, so the rest was not sent.")}
+ $("say").innerHTML="✓ every step is done and on chain.";}catch(e){$("say").textContent=e.message;$("say").className="say bad"}b.disabled=false};
+
+// agent
+async function ask(text){if(busy||!text.trim())return;key=$("key").value.trim()||key;$("key").value="";if(key)$("key").placeholder="key set for this tab ✓";
+ if(!/^sk-or-/.test(key)){add("Paste your OpenRouter key first (it starts with sk-or-). Or use the recipe button, which needs no AI.","err");return}
+ busy=true;$("go").disabled=true;add(esc(text),"you");try{if(!me)await connect();
+  add(`<span class="dot"></span>${esc($("model").value.split("/").pop())} is planning…`,"tool wait");
+  const r=await AG.runAgent({apiKey:key,model:$("model").value,ask:text,from:me,history,extraHeaders:{"x-title":"ATLAS Agent"},onEvent:e=>{if(e.type==="tool")add(`<b>${esc(e.name)}</b> ${esc(JSON.stringify(e.out).slice(0,220))}`,"tool")}});
+  document.querySelectorAll(".m.wait").forEach(x=>x.remove());add(esc(r.text||"(no answer)"),"ai");history=r.messages.filter(m=>m.role==="user"||(m.role==="assistant"&&!m.tool_calls)).slice(-8);
+  if(r.plan.steps.length){plan=r.plan;await drawPlan();await simulate()}}catch(e){document.querySelectorAll(".m.wait").forEach(x=>x.remove());add(esc(e.message),"err")}busy=false;$("go").disabled=false}
+$("go").onclick=()=>{const t=$("ask").value;$("ask").value="";ask(t)};
+$("ask").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("go").click()}});
+document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{if(/burn$/.test(b.textContent)&&!/^Swap/.test(b.textContent)&&!/^sk-or-/.test(($("key").value.trim()||key))){$("recipe").click();return}ask(b.textContent)});
+
+// standing orders
+$("otype").onchange=()=>{$("oburn").style.display=$("otype").value==="burn"?"":"none";$("owatch").style.display=$("otype").value==="watch"?"":"none"};
+function drawOrders(){const o=store.get(ORDK,[]);$("olist").innerHTML=o.map((x,i)=>`<div class="ord"><div>${x.type==="burn"?`ATLAS burn due at ≥ ${esc(x.min)} ETH owed`:`${short(x.addr)} moves ${esc(x.tokenLabel||"any token")}`}<small>${esc(x.last||"not checked yet")}</small></div><button class="btn ghost sm" data-del="${i}">remove</button></div>`).join("");
+ $("olist").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const o=store.get(ORDK,[]);o.splice(+b.dataset.del,1);store.set(ORDK,o);drawOrders()})}
+$("oadd").onclick=async()=>{try{const o=store.get(ORDK,[]);if($("otype").value==="burn"){const m=$("omin").value.trim()||"0.0002";AG.toUnits(m,18);o.push({type:"burn",min:m})}
+ else{const a=$("oaddr").value.trim();if(!AG.isAddr(a))throw new Error("give a 0x wallet");const t=$("otok").value.trim();const tok=t?await AG.resolveToken(t):null;o.push({type:"watch",addr:a.toLowerCase(),token:tok,tokenLabel:t||"any token",from:await AG.head()})}
+ store.set(ORDK,o);drawOrders();if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();log("added a standing order");tick()}catch(e){$("otick").textContent=e.message}};
+const notify=(t)=>{log(t);try{if("Notification" in window&&Notification.permission==="granted")new Notification("ATLAS Agent",{body:t.replace(/<[^>]+>/g,"")})}catch{}};
+async function tick(){const o=store.get(ORDK,[]);if(!o.length){$("otick").textContent="";return}$("otick").textContent="checking…";
+ for(const x of o){try{if(x.type==="burn"){const st=await AG.burnStatus();const due=st.owed>=AG.toUnits(x.min,18);x.last=`checked ${new Date().toISOString().slice(11,16)} UTC · owed ${AG.fromUnits(st.owed,18,6)} ETH${due?" · DUE":""}`;if(due&&x.lastDue!==st.credits+":"+st.lastBurn?.tx){x.lastDue=st.credits+":"+st.lastBurn?.tx;notify(`ATLAS burn is due: ${AG.fromUnits(st.owed,18,6)} ETH owed. The plan is ready on the right.`);$("recipe").click()}}
+  else{const h=await AG.head();const T="0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",p="0x"+AG.pad32(x.addr);const q=async(t)=>AG.rpc("eth_getLogs",[{fromBlock:"0x"+(x.from+1).toString(16),toBlock:"0x"+h.toString(16),address:x.token||undefined,topics:t}]);
+   if(h-x.from>28000)x.from=h-28000;const L=[...await q([T,p]),...await q([T,null,p])];x.from=h;x.last=`checked ${new Date().toISOString().slice(11,16)} UTC`;
+   for(const l of L.slice(0,5)){const m=await AG.tokenMeta(l.address);const out=("0x"+l.topics[1].slice(26))===x.addr;notify(`${short(x.addr)} ${out?"sent":"received"} ${AG.fromUnits(BigInt(l.data),m.decimals,4)} ${esc(m.symbol)} · <a href="${AG.CFG.explorer}/tx/${l.transactionHash}" target="_blank" rel="noopener">tx</a>`)}}}catch(e){x.last="check failed: "+e.message}}
+ store.set(ORDK,o);drawOrders();$("otick").textContent="watching · every 2 min while this tab is open"}
+drawOrders();drawLog();tick();setInterval(tick,120000);
+})();
+</script>
+</body></html>
