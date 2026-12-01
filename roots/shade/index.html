@@ -102,8 +102,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;font:400 12px "JetBr
 <div class="next"><a href="/roots/" target="_self">← Roots</a><a href="/roots/whisper/" target="_self">Whisper →</a></div>
 </main>
 <footer><div class="wrap"><span>ATLAS Roots · the private layer · zero-knowledge proofs on Robinhood Chain</span><span>runs in your browser · no server · no keys held</span></div></footer>
-<script src="/roots/roots.min.js"></script>
-<script src="/roots/config.js"></script>
+<script src="/roots/roots.min.js?v=2"></script>
+<script src="/roots/config.js?v=2"></script>
 <script src="/roots/snarkjs.min.js"></script><script>(()=>{const R=ROOTS,$=i=>document.getElementById(i),fmt=n=>Number(n).toLocaleString("en-US");
 let vkey=null;const getV=async()=>vkey||(vkey=await (await fetch("/roots/shade.vkey.json")).json());
 const say=(id,t,bad)=>{$(id).innerHTML=t;$(id).className="say"+(bad?" bad":"")};

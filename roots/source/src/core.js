@@ -24,8 +24,8 @@ export const CFG = {
   chainId: 4663,
   atlas: "0x95dd0f4943ab2c9304004f87efcfab325c360da3",
   atlasFrom: 125606452,       // first ATLAS transfer
-  roots: "0x0000000000000000000000000000000000000000", // AtlasRoots, set after deployment
-  rootsFrom: 0,
+  roots: "0x8e4fcb517b0ea43bd9265ba149f7a430c4c35d6e", // AtlasRoots on Robinhood Chain (Sourcify exact match)
+  rootsFrom: 127004441,
   depth: 16,
 };
 export const P = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;

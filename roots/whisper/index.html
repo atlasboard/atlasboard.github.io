@@ -86,8 +86,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;font:400 12px "JetBr
 <div class="next"><a href="/roots/shade/" target="_self">← Shade</a><a href="/roots/sync/" target="_self">Sync →</a></div>
 </main>
 <footer><div class="wrap"><span>ATLAS Roots · the private layer · zero-knowledge proofs on Robinhood Chain</span><span>runs in your browser · no server · no keys held</span></div></footer>
-<script src="/roots/roots.min.js"></script>
-<script src="/roots/config.js"></script>
+<script src="/roots/roots.min.js?v=2"></script>
+<script src="/roots/config.js?v=2"></script>
 <script>(()=>{const R=ROOTS,$=i=>document.getElementById(i),fmt=n=>Number(n).toLocaleString("en-US");
 const say=(id,t,bad)=>{$(id).innerHTML=t;$(id).className="say"+(bad?" bad":"")};
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.t))});
