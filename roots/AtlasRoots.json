@@ -1,0 +1,61 @@
+{
+ "abi": [
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "kind",
+     "type": "bytes32"
+    },
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "to",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes",
+     "name": "data",
+     "type": "bytes"
+    }
+   ],
+   "name": "Note",
+   "type": "event"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "kind",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "to",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes",
+     "name": "data",
+     "type": "bytes"
+    }
+   ],
+   "name": "note",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ],
+ "bytecode": "0x6080604052348015600e575f80fd5b5061016d8061001c5f395ff3fe608060405234801561000f575f80fd5b5060043610610029575f3560e01c80639fa160c91461002d575b5f80fd5b61004061003b36600461008d565b610042565b005b8284336001600160a01b03167f221ec8118a317ae41945ccc599f874b74706b8b44190f3bdd7695d05aa9e2ded858560405161007f929190610109565b60405180910390a450505050565b5f805f80606085870312156100a0575f80fd5b8435935060208501359250604085013567ffffffffffffffff8111156100c4575f80fd5b8501601f810187136100d4575f80fd5b803567ffffffffffffffff8111156100ea575f80fd5b8760208284010111156100fb575f80fd5b949793965060200194505050565b60208152816020820152818360408301375f818301604090810191909152601f909201601f1916010191905056fea264697066735822122081dc1959069e1d5bdc0e4bcd9cc692d33eca8578048622b82d8c437da251a4fa64736f6c634300081a0033",
+ "deployedBytecode": "0x608060405234801561000f575f80fd5b5060043610610029575f3560e01c80639fa160c91461002d575b5f80fd5b61004061003b36600461008d565b610042565b005b8284336001600160a01b03167f221ec8118a317ae41945ccc599f874b74706b8b44190f3bdd7695d05aa9e2ded858560405161007f929190610109565b60405180910390a450505050565b5f805f80606085870312156100a0575f80fd5b8435935060208501359250604085013567ffffffffffffffff8111156100c4575f80fd5b8501601f810187136100d4575f80fd5b803567ffffffffffffffff8111156100ea575f80fd5b8760208284010111156100fb575f80fd5b949793965060200194505050565b60208152816020820152818360408301375f818301604090810191909152601f909201601f1916010191905056fea264697066735822122081dc1959069e1d5bdc0e4bcd9cc692d33eca8578048622b82d8c437da251a4fa64736f6c634300081a0033",
+ "metadata": "{\"compiler\":{\"version\":\"0.8.26+commit.8a97fa7a\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"from\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"kind\",\"type\":\"bytes32\"},{\"indexed\":true,\"internalType\":\"bytes32\",\"name\":\"to\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"Note\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"kind\",\"type\":\"bytes32\"},{\"internalType\":\"bytes32\",\"name\":\"to\",\"type\":\"bytes32\"},{\"internalType\":\"bytes\",\"name\":\"data\",\"type\":\"bytes\"}],\"name\":\"note\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"title\":\"AtlasRoots\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"notice\":\"The private layer of ATLAS writes small notes to the chain through this contract and nothing else.         It has no owner, no storage, no admin and cannot hold ETH or tokens. Each call emits one event.         kind tells what the note is (a Shade membership, a Whisper key or message, a Memory vault);         to is an optional recipient (an address, left-padded); data is the payload, usually ciphertext.\",\"version\":1}},\"settings\":{\"compilationTarget\":{\"AtlasRoots.sol\":\"AtlasRoots\"},\"evmVersion\":\"cancun\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\"},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"AtlasRoots.sol\":{\"keccak256\":\"0x50db17febbddda30e7494f789a5b187c0e6936b77961def35352509ea8ef2b9e\",\"license\":\"MIT\",\"urls\":[\"bzz-raw://367178fb51a6e43a2ece96f450a1445d9302033f2d3c6ad5edf512d757a799ff\",\"dweb:/ipfs/QmSRHCUL9DxMXSSYGPdKmnfy9cE23JVMwkiX2cTrjtSaBf\"]}},\"version\":1}"
+}

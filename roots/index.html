@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roots · the private layer · ATLAS</title>
+<meta name="description" content="ATLAS Roots, the private layer of ATLAS: zero-knowledge holder proofs, encrypted messages to any wallet and a Memory vault that follows you, on Robinhood Chain.">
+<meta property="og:title" content="Roots · the private layer · ATLAS"><meta property="og:description" content="ATLAS Roots, the private layer of ATLAS: zero-knowledge holder proofs, encrypted messages to any wallet and a Memory vault that follows you, on Robinhood Chain."><meta name="theme-color" content="#0a110d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a110d;--card:#101912;--card2:#152018;--ink:#f3efe4;--mute:#a3ab9f;--dim:#6f786c;--line:#1f2a22;--bd:#2b382e;--hi:#a9c98f;--amber:#e0b25c;--rust:#d9785f}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+body{background-image:radial-gradient(circle at 80% -10%,rgba(169,201,143,.09),transparent 45%),radial-gradient(circle at 0 100%,rgba(169,201,143,.05),transparent 40%);min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(10,17,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:700 13px "JetBrains Mono";letter-spacing:.16em;text-decoration:none;white-space:nowrap}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--ink);position:relative}.brand i:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--hi)}
+.brand span{color:var(--hi);font-weight:500}
+header nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header nav a{font:600 12.5px "JetBrains Mono";color:var(--mute);text-decoration:none;padding:7px 11px;border-radius:30px;border:1.5px solid transparent;white-space:nowrap}
+header nav a:hover{color:var(--ink);border-color:var(--bd)}header nav a[aria-current]{color:var(--bg);background:var(--hi)}
+.k{font:500 11.5px "JetBrains Mono";letter-spacing:.24em;color:var(--hi)}
+h1{font:400 clamp(42px,6.4vw,82px)/1 Newsreader;letter-spacing:-.02em;margin-top:16px}h1 em,h2 em{color:var(--hi)}
+h2{font:400 clamp(28px,3.4vw,40px)/1.1 Newsreader;letter-spacing:-.01em}
+.lede{margin-top:18px;color:var(--mute);font-size:17.5px;line-height:1.6;max-width:640px}
+.hero{padding:70px 0 30px}
+.zk{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:600 11.5px "JetBrains Mono";letter-spacing:.12em;color:var(--hi);border:1.5px solid var(--hi);border-radius:30px;padding:7px 13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.tile{display:block;text-decoration:none;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:24px;transition:transform .2s,border-color .2s}.tile:hover{transform:translateY(-3px);border-color:var(--hi)}
+.tile small{font:600 11px "JetBrains Mono";letter-spacing:.2em;color:var(--hi)}.tile b{display:block;font:400 34px/1.05 Newsreader;margin:12px 0 10px}.tile span{color:var(--mute);font-size:15px;line-height:1.55}.tile em{display:block;margin-top:16px;font:500 12.5px "JetBrains Mono";color:var(--ink);font-style:normal}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th{font:500 11px "JetBrains Mono";letter-spacing:.14em;color:var(--dim);text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd)}.tbl td{padding:12px;border-bottom:1px solid var(--line);color:#dcd8cc;vertical-align:top;line-height:1.5}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;background:var(--card);margin:16px 0 30px}
+.sec{padding:34px 0}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.step h3{font:400 26px Newsreader;margin:8px 0 6px}.step p{color:var(--mute);font-size:15px;line-height:1.55}
+.n{font:600 11px "JetBrains Mono";letter-spacing:.2em;color:var(--hi)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:30px;padding:12px 20px;font:600 14px Inter;cursor:pointer;text-decoration:none;margin-top:14px}.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--bd)}.btn.ghost:hover{border-color:var(--ink)}
+.inp,textarea.inp,select.inp{width:100%;background:#07100b;border:1.5px solid var(--bd);border-radius:12px;color:var(--ink);padding:12px 14px;font:14px "JetBrains Mono";margin-top:10px}textarea.inp{min-height:96px;resize:vertical;font-family:Inter;font-size:15px}.inp:focus{outline:0;border-color:var(--hi)}
+.lab{display:block;font:600 11px "JetBrains Mono";letter-spacing:.16em;color:var(--dim);margin-top:16px}
+.say{font:12.5px/1.6 "JetBrains Mono";color:var(--mute);margin-top:12px;min-height:20px;word-break:break-word}.say a{color:var(--hi)}.say.bad{color:var(--rust)}
+.st{display:flex;align-items:center;gap:10px;font:12.5px "JetBrains Mono";color:var(--mute)}.dot{width:9px;height:9px;border-radius:50%;background:var(--dim)}.dot.on{background:var(--hi);box-shadow:0 0 0 4px rgba(169,201,143,.14)}
+.result{border:1.5px solid var(--hi);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(169,201,143,.06),transparent)}.result.bad{border-color:var(--rust);background:none}
+.result q{display:block;font:400 28px/1.25 Newsreader;margin:12px 0 16px;quotes:"“" "”"}
+.ck{display:flex;gap:10px;font:13px/1.8 "JetBrains Mono";color:var(--mute)}.ck b{color:var(--hi);font-weight:500}.ck b.n{color:var(--rust)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}.tabs button{background:none;border:1.5px solid var(--bd);color:var(--mute);border-radius:30px;padding:8px 15px;font:600 12.5px "JetBrains Mono";cursor:pointer}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.msg{border:1px solid var(--bd);border-radius:14px;padding:14px 16px;background:#0c150f;margin-top:10px}.msg .h{font:12px "JetBrains Mono";color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.msg p{margin-top:8px;white-space:pre-wrap;word-wrap:break-word;line-height:1.55}
+.note{font:12.5px/1.65 "JetBrains Mono";color:var(--dim);margin-top:14px}
+.warn{border:1px dashed var(--amber);color:var(--amber);border-radius:14px;padding:12px 14px;font:13px/1.6 "JetBrains Mono";margin:14px 0}
+.mono{font-family:"JetBrains Mono"}
+.card>.n{display:block}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:24px 0;margin-top:20px}.next a{font:600 12.5px "JetBrains Mono";color:var(--mute);text-decoration:none;border:1.5px solid var(--bd);border-radius:30px;padding:9px 16px}.next a:hover{color:var(--ink);border-color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;font:400 12px "JetBrains Mono";color:var(--dim)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.grid3,.steps{grid-template-columns:1fr}header nav a{padding:6px 8px;font-size:11.5px}header .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="/" target="_self"><i></i>ATLAS <span>ROOTS</span></a>
+<nav><a href="/" target="_self">Home</a><a href="/roots/" target="_self" aria-current=page>Roots</a><a href="/roots/shade/" target="_self">Shade</a><a href="/roots/whisper/" target="_self">Whisper</a><a href="/roots/sync/" target="_self">Sync</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="k">ATLAS ROOTS · THE PRIVATE LAYER</div>
+ <h1>Roots don't show.<br><em>They still hold the tree.</em></h1>
+ <p class="lede">Three private tools on Robinhood Chain. Prove you hold ATLAS without saying which wallet. Write to any wallet so only it can read. Carry your Memory vault between devices. Everything is made in your browser, and nothing readable ever reaches us or the chain.</p>
+ <span class="zk">◆ ZERO-KNOWLEDGE PROOFS · GROTH16 · IN YOUR BROWSER</span>
+</section>
+<div class="warn" id="pending" style="display:none">AtlasRoots is being deployed. The tools work as soon as it is live; until then the buttons tell you so.</div><script>addEventListener("DOMContentLoaded",()=>{if(/^0x0{40}$/.test(ROOTS.CFG.roots))document.getElementById("pending").style.display="block"})</script>
+<div class="grid3">
+ <a class="tile" href="/roots/shade/" target="_self"><small>SHADE · ZK PROOF</small><b>Prove it.<br>Stay unseen.</b><span>Show you hold at least 10K, 100K or 1M ATLAS. Anyone can check it is true. Nobody learns which wallet is yours.</span><em>open Shade →</em></a>
+ <a class="tile" href="/roots/whisper/" target="_self"><small>WHISPER · ENCRYPTED</small><b>Write to a wallet.<br>Only it reads.</b><span>A message to any 0x address, encrypted on your device. The chain keeps ciphertext, and only the recipient's key opens it.</span><em>open Whisper →</em></a>
+ <a class="tile" href="/roots/sync/" target="_self"><small>SYNC · YOUR MEMORY</small><b>Your vault,<br>on every device.</b><span>Your Memory vault, already locked with your password, locked again with your wallet and kept on chain. Restore it anywhere.</span><em>open Sync →</em></a>
+</div>
+<section class="sec">
+ <h2>What anyone can see, <em>and what they can't.</em></h2>
+ <div class="tw"><table class="tbl"><thead><tr><th>tool</th><th>public on Robinhood Chain</th><th>stays private</th></tr></thead><tbody>
+  <tr><td>Shade</td><td>that your wallet joined Shade (one note with a random-looking key)</td><td>which member made any proof; your wallet is never in a proof</td></tr>
+  <tr><td>Whisper</td><td>who wrote to whom, when, and the message size</td><td>what was written</td></tr>
+  <tr><td>Sync</td><td>that your wallet saved a vault, when, and its size</td><td>everything in it; opening it needs your wallet and your Memory password</td></tr>
+ </tbody></table></div>
+</section>
+<section class="sec">
+ <h2>How it's built</h2>
+ <div class="steps" style="margin-top:18px">
+  <div class="card step"><span class="n">ONE SIGNATURE</span><h3>Your keys come from your wallet</h3><p>You sign one message (free, nothing is sent). From that signature the page makes your Shade key, your Whisper key and your vault key. Sign again on another device and you get the same keys.</p></div>
+  <div class="card step"><span class="n">ONE CONTRACT</span><h3>AtlasRoots writes notes, nothing else</h3><p>Every write is one call to a tiny contract that only emits an event. No owner, no admin, no storage, and it refuses ETH, so nothing can ever be stuck in it.<br><span class="mono" style="font-size:12.5px">0x0000000000000000000000000000000000000000</span></p></div>
+  <div class="card step"><span class="n">ZERO-KNOWLEDGE</span><h3>Shade's proof, in plain words</h3><p>Holders who join form a group. Your proof says "I am one of these keys, and the group's root is X" without saying which key. Groth16 over a 9,253-constraint circuit, made in about a second in your browser.</p></div>
+  <div class="card step"><span class="n">CHECKED BY ANYONE</span><h3>No trust in us</h3><p>A verifier rebuilds the group from the chain on their own: every ATLAS transfer up to the snapshot block and every Shade key. If the roots match and the maths checks out, the claim is true.</p></div>
+ </div>
+</section>
+<section class="sec">
+ <h2>Plainly</h2>
+ <div class="tw"><table class="tbl"><tbody>
+  <tr><td>Trusted setup</td><td>Phase 1 is the public Perpetual Powers of Tau ceremony (80 contributions). Phase 2 has ATLAS's contribution and a public beacon: the hash of Robinhood Chain block 126,993,965. Files: <a href="/roots/shade.zkey">shade.zkey</a>, <a href="/roots/shade.vkey.json">shade.vkey.json</a>, <a href="/roots/beacon.txt">beacon.txt</a>.</td></tr>
+  <tr><td>Group size</td><td>A Shade proof hides you among the group's members. A group of 3 hides you less than a group of 300, so the page always shows the size.</td></tr>
+  <tr><td>Not a mixer</td><td>Roots never moves or hides money. It proves facts and carries encrypted notes.</td></tr>
+  <tr><td>Your signature</td><td>Kept only in this tab's session storage so you don't have to sign twice. Close the tab and it's gone. Only sign the Roots message on atlasboard.dev.</td></tr>
+ </tbody></table></div>
+</section>
+<div class="next"><a href="/" target="_self">← ATLAS</a><a href="/roots/shade/" target="_self">Shade →</a></div>
+</main>
+<footer><div class="wrap"><span>ATLAS Roots · the private layer · zero-knowledge proofs on Robinhood Chain</span><span>runs in your browser · no server · no keys held</span></div></footer>
+<script src="/roots/roots.min.js"></script>
+<script src="/roots/config.js"></script>
+
+</body></html>

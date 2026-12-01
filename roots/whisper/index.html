@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whisper · ATLAS</title>
+<meta name="description" content="Send an encrypted message to any 0x address. Only the recipient can read it; the chain only stores ciphertext.">
+<meta property="og:title" content="Whisper · ATLAS"><meta property="og:description" content="Send an encrypted message to any 0x address. Only the recipient can read it; the chain only stores ciphertext."><meta name="theme-color" content="#0a110d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a110d;--card:#101912;--card2:#152018;--ink:#f3efe4;--mute:#a3ab9f;--dim:#6f786c;--line:#1f2a22;--bd:#2b382e;--hi:#a9c98f;--amber:#e0b25c;--rust:#d9785f}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+body{background-image:radial-gradient(circle at 80% -10%,rgba(169,201,143,.09),transparent 45%),radial-gradient(circle at 0 100%,rgba(169,201,143,.05),transparent 40%);min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(10,17,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:700 13px "JetBrains Mono";letter-spacing:.16em;text-decoration:none;white-space:nowrap}
+.brand i{width:22px;height:22px;border-radius:50%;background:var(--ink);position:relative}.brand i:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--hi)}
+.brand span{color:var(--hi);font-weight:500}
+header nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header nav a{font:600 12.5px "JetBrains Mono";color:var(--mute);text-decoration:none;padding:7px 11px;border-radius:30px;border:1.5px solid transparent;white-space:nowrap}
+header nav a:hover{color:var(--ink);border-color:var(--bd)}header nav a[aria-current]{color:var(--bg);background:var(--hi)}
+.k{font:500 11.5px "JetBrains Mono";letter-spacing:.24em;color:var(--hi)}
+h1{font:400 clamp(42px,6.4vw,82px)/1 Newsreader;letter-spacing:-.02em;margin-top:16px}h1 em,h2 em{color:var(--hi)}
+h2{font:400 clamp(28px,3.4vw,40px)/1.1 Newsreader;letter-spacing:-.01em}
+.lede{margin-top:18px;color:var(--mute);font-size:17.5px;line-height:1.6;max-width:640px}
+.hero{padding:70px 0 30px}
+.zk{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:600 11.5px "JetBrains Mono";letter-spacing:.12em;color:var(--hi);border:1.5px solid var(--hi);border-radius:30px;padding:7px 13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.tile{display:block;text-decoration:none;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:24px;transition:transform .2s,border-color .2s}.tile:hover{transform:translateY(-3px);border-color:var(--hi)}
+.tile small{font:600 11px "JetBrains Mono";letter-spacing:.2em;color:var(--hi)}.tile b{display:block;font:400 34px/1.05 Newsreader;margin:12px 0 10px}.tile span{color:var(--mute);font-size:15px;line-height:1.55}.tile em{display:block;margin-top:16px;font:500 12.5px "JetBrains Mono";color:var(--ink);font-style:normal}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th{font:500 11px "JetBrains Mono";letter-spacing:.14em;color:var(--dim);text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd)}.tbl td{padding:12px;border-bottom:1px solid var(--line);color:#dcd8cc;vertical-align:top;line-height:1.5}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:16px;background:var(--card);margin:16px 0 30px}
+.sec{padding:34px 0}
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.step h3{font:400 26px Newsreader;margin:8px 0 6px}.step p{color:var(--mute);font-size:15px;line-height:1.55}
+.n{font:600 11px "JetBrains Mono";letter-spacing:.2em;color:var(--hi)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:0;border-radius:30px;padding:12px 20px;font:600 14px Inter;cursor:pointer;text-decoration:none;margin-top:14px}.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--bd)}.btn.ghost:hover{border-color:var(--ink)}
+.inp,textarea.inp,select.inp{width:100%;background:#07100b;border:1.5px solid var(--bd);border-radius:12px;color:var(--ink);padding:12px 14px;font:14px "JetBrains Mono";margin-top:10px}textarea.inp{min-height:96px;resize:vertical;font-family:Inter;font-size:15px}.inp:focus{outline:0;border-color:var(--hi)}
+.lab{display:block;font:600 11px "JetBrains Mono";letter-spacing:.16em;color:var(--dim);margin-top:16px}
+.say{font:12.5px/1.6 "JetBrains Mono";color:var(--mute);margin-top:12px;min-height:20px;word-break:break-word}.say a{color:var(--hi)}.say.bad{color:var(--rust)}
+.st{display:flex;align-items:center;gap:10px;font:12.5px "JetBrains Mono";color:var(--mute)}.dot{width:9px;height:9px;border-radius:50%;background:var(--dim)}.dot.on{background:var(--hi);box-shadow:0 0 0 4px rgba(169,201,143,.14)}
+.result{border:1.5px solid var(--hi);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(169,201,143,.06),transparent)}.result.bad{border-color:var(--rust);background:none}
+.result q{display:block;font:400 28px/1.25 Newsreader;margin:12px 0 16px;quotes:"“" "”"}
+.ck{display:flex;gap:10px;font:13px/1.8 "JetBrains Mono";color:var(--mute)}.ck b{color:var(--hi);font-weight:500}.ck b.n{color:var(--rust)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}.tabs button{background:none;border:1.5px solid var(--bd);color:var(--mute);border-radius:30px;padding:8px 15px;font:600 12.5px "JetBrains Mono";cursor:pointer}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.msg{border:1px solid var(--bd);border-radius:14px;padding:14px 16px;background:#0c150f;margin-top:10px}.msg .h{font:12px "JetBrains Mono";color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.msg p{margin-top:8px;white-space:pre-wrap;word-wrap:break-word;line-height:1.55}
+.note{font:12.5px/1.65 "JetBrains Mono";color:var(--dim);margin-top:14px}
+.warn{border:1px dashed var(--amber);color:var(--amber);border-radius:14px;padding:12px 14px;font:13px/1.6 "JetBrains Mono";margin:14px 0}
+.mono{font-family:"JetBrains Mono"}
+.card>.n{display:block}
+.next{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:24px 0;margin-top:20px}.next a{font:600 12.5px "JetBrains Mono";color:var(--mute);text-decoration:none;border:1.5px solid var(--bd);border-radius:30px;padding:9px 16px}.next a:hover{color:var(--ink);border-color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;font:400 12px "JetBrains Mono";color:var(--dim)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.grid3,.steps{grid-template-columns:1fr}header nav a{padding:6px 8px;font-size:11.5px}header .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}}
+</style></head><body>
+<header><div class="wrap"><a class="brand" href="/" target="_self"><i></i>ATLAS <span>ROOTS</span></a>
+<nav><a href="/" target="_self">Home</a><a href="/roots/" target="_self">Roots</a><a href="/roots/shade/" target="_self">Shade</a><a href="/roots/whisper/" target="_self" aria-current=page>Whisper</a><a href="/roots/sync/" target="_self">Sync</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="k">WHISPER · ENCRYPTED TO A WALLET</div>
+ <h1>Write to any wallet.<br><em>Only it can read.</em></h1>
+ <p class="lede">Your message is encrypted on your device to the recipient's Whisper key and kept on Robinhood Chain as ciphertext. No server, no account, nothing to delete or censor. The recipient opens it here with one signature.</p>
+ <span class="zk">◆ X25519 · AES-256-GCM · ON CHAIN AS CIPHERTEXT</span>
+</section>
+<div class="warn" id="pending" style="display:none">AtlasRoots is being deployed. The tools work as soon as it is live; until then the buttons tell you so.</div><script>addEventListener("DOMContentLoaded",()=>{if(/^0x0{40}$/.test(ROOTS.CFG.roots))document.getElementById("pending").style.display="block"})</script>
+<div class="tabs" role="tablist"><button class="on" data-t="inbox">Inbox</button><button data-t="write">Write</button><button data-t="sent">Sent</button><button data-t="setup">Your key</button></div>
+<div class="pane on" id="p-inbox"><div class="card"><span class="n">INBOX</span><button class="btn" id="inBtn" type="button">Open my inbox</button><div class="say" id="inSay"></div><div id="inList"></div></div></div>
+<div class="pane" id="p-write"><div class="steps">
+ <div class="card"><span class="n">NEW WHISPER</span>
+  <label class="lab" for="to">TO (0x ADDRESS)</label><input class="inp" id="to" placeholder="0x…" spellcheck="false">
+  <div class="say" id="toSay"></div>
+  <label class="lab" for="body">MESSAGE</label><textarea class="inp" id="body" maxlength="1000" placeholder="Only this wallet will be able to read it."></textarea>
+  <button class="btn" id="sendBtn" type="button">Encrypt and send</button><div class="say" id="sendSay"></div></div>
+ <div class="card"><span class="n">BEFORE YOU SEND</span><p class="note" style="margin-top:10px;font-size:13px">The recipient needs a Whisper key. If they haven't made one yet, send them this page: they open it, press "Publish my key" under Your key, and you can write to them.<br><br>Anyone can see that your wallet wrote to theirs, when, and how long the message is. Nobody else can read it, us included. Keep messages under 1,000 characters.</p></div>
+</div></div>
+<div class="pane" id="p-sent"><div class="card"><span class="n">SENT</span><button class="btn" id="sentBtn" type="button">Show what I sent</button><div class="say" id="sentSay"></div><div id="sentList"></div></div></div>
+<div class="pane" id="p-setup"><div class="steps">
+ <div class="card"><span class="n">YOUR WHISPER KEY</span><p class="note" style="margin-top:10px;font-size:13px">Your key is made from one signature of your wallet (free) and is the same on every device. Publishing its public half lets people write to you.</p>
+  <button class="btn" id="keyBtn" type="button">Publish my key</button><div class="say" id="keySay"></div></div>
+ <div class="card"><span class="n">STATUS</span><div class="st" style="margin-top:12px"><i class="dot" id="kDot"></i><span id="kText">Connect to see whether your key is published.</span></div></div>
+</div></div>
+<div class="next"><a href="/roots/shade/" target="_self">← Shade</a><a href="/roots/sync/" target="_self">Sync →</a></div>
+</main>
+<footer><div class="wrap"><span>ATLAS Roots · the private layer · zero-knowledge proofs on Robinhood Chain</span><span>runs in your browser · no server · no keys held</span></div></footer>
+<script src="/roots/roots.min.js"></script>
+<script src="/roots/config.js"></script>
+<script>(()=>{const R=ROOTS,$=i=>document.getElementById(i),fmt=n=>Number(n).toLocaleString("en-US");
+const say=(id,t,bad)=>{$(id).innerHTML=t;$(id).className="say"+(bad?" bad":"")};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.t))});
+const when=async(block)=>{try{const b=await R.rpc("eth_getBlockByNumber",["0x"+block.toString(16),false]);return new Date(parseInt(b.timestamp,16)*1000).toISOString().slice(0,16).replace("T"," ")+" UTC"}catch{return "block "+fmt(block)}};
+async function keyStatus(){const k=await R.unlock();const pub=await R.whisperKeyOf(k.account);const ok=pub&&R.hex(pub)===R.hex(k.whisperPub);$("kDot").className="dot"+(ok?" on":"");$("kText").textContent=ok?`Published for ${R.short(k.account)}. People can write to you.`:pub?"A different key is published for this wallet. Publish again to replace it.":`${R.short(k.account)} has no Whisper key yet.`;return ok}
+$("keyBtn").onclick=async()=>{const b=$("keyBtn");b.disabled=true;try{say("keySay","Sign the Roots message (free)…");const k=await R.unlock();if(await keyStatus()){say("keySay","Already published.");return}
+ const r=await R.sendNote(R.KIND.key,null,R.toHex(k.whisperPub),t=>say("keySay",t));await keyStatus();say("keySay",`Published in block ${fmt(r.block)} · <a href="${R.EXP}/tx/${r.hash}" target="_blank" rel="noopener">transaction</a>`)}catch(e){say("keySay",R.esc(e.message),1)}b.disabled=false};
+let toPub=null;
+$("to").addEventListener("change",async()=>{toPub=null;const a=$("to").value.trim().toLowerCase();if(!/^0x[0-9a-f]{40}$/.test(a)){say("toSay",a?"That is not a 0x address.":"",!!a);return}
+ say("toSay","Looking up their Whisper key…");try{toPub=await R.whisperKeyOf(a);say("toSay",toPub?`✓ ${R.short(a)} has a Whisper key. Only it can read what you send.`:`${R.short(a)} has no Whisper key yet. Ask them to open this page and publish one.`,!toPub)}catch(e){say("toSay",R.esc(e.message),1)}});
+$("sendBtn").onclick=async()=>{const b=$("sendBtn");b.disabled=true;try{const a=$("to").value.trim().toLowerCase(),text=$("body").value.trim();
+ if(!/^0x[0-9a-f]{40}$/.test(a))throw new Error("Enter the recipient's 0x address.");if(!text)throw new Error("Write a message.");
+ if(!toPub)toPub=await R.whisperKeyOf(a);if(!toPub)throw new Error("The recipient has no Whisper key yet.");
+ say("sendSay","Sign the Roots message (free)…");const k=await R.unlock();
+ const data=await R.sealMessage({text,toPub,fromPub:k.whisperPub});
+ const r=await R.sendNote(R.KIND.msg,a,data,t=>say("sendSay",t));$("body").value="";
+ say("sendSay",`Sent, ${(data.length-2)/2} bytes of ciphertext, block ${fmt(r.block)} · <a href="${R.EXP}/tx/${r.hash}" target="_blank" rel="noopener">transaction</a>`)}catch(e){say("sendSay",R.esc(e.message),1)}b.disabled=false};
+async function list(box,sayId,which){const btn=which==="in"?$("inBtn"):$("sentBtn");btn.disabled=true;$(box).innerHTML="";try{say(sayId,"Sign the Roots message (free)…");const k=await R.unlock();say(sayId,"Reading from Robinhood Chain…");
+ const ns=which==="in"?await R.notes(R.KIND.msg,{to:k.account}):await R.notes(R.KIND.msg,{from:k.account});
+ if(!ns.length){say(sayId,which==="in"?"No whispers yet.":"You haven't sent any.");return}
+ const html=[];for(const n of ns.reverse()){let body;try{body=R.esc((await R.openMessage({data:n.data,priv:k.whisperPriv})).t)}catch{body='<span style="color:var(--dim)">sealed to a key this wallet no longer uses</span>'}
+  html.push(`<div class="msg"><div class="h"><span>${which==="in"?"from "+R.short(n.from):"to "+R.short("0x"+n.to.slice(26))}</span><span>${await when(n.block)} · <a href="${R.EXP}/tx/${n.tx}" target="_blank" rel="noopener">tx</a></span></div><p>${body}</p></div>`)}
+ $(box).innerHTML=html.join("");say(sayId,`${ns.length} message${ns.length===1?"":"s"}, opened on this device.`)}catch(e){say(sayId,R.esc(e.message),1)}btn.disabled=false}
+$("inBtn").onclick=()=>list("inList","inSay","in");$("sentBtn").onclick=()=>list("sentList","sentSay","sent");
+const q=new URLSearchParams(location.search).get("to");if(q){document.querySelector('.tabs button[data-t=write]').click();$("to").value=q;$("to").dispatchEvent(new Event("change"))}
+})();
+</script>
+</body></html>
